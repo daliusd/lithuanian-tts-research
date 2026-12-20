@@ -1,0 +1,27 @@
+# Third-party material and licences
+
+The code in this repository is MIT (see `LICENSE`). Everything below belongs to its authors.
+
+## Audio samples (`docs/samples/`)
+**All audio here is synthetic (AI-generated), not recorded by a person.**
+
+| Samples | Made with | Licence / terms |
+|---|---|---|
+| `*piper-reginute*` | [Reginutė](https://huggingface.co/RobertasTa/lt_LT-reginute1-medium), trained on the LIEPA corpus | CC BY 4.0. Credit: Reginutė (lt_LT-reginute1-medium) by Robertas & Claude; LIEPA corpus, Vilnius University |
+| `*piper-ingute*`, `*sherpa-ingute*` | [Ingutė](https://huggingface.co/RobertasTa/lt_LT-ingute-medium) | NewGenLTU OpenRAIL-D 1.0 (commercial use allowed; use restrictions apply). Credit: Ingutė (lt_LT-ingute-medium), Robertas & Claude, grown from Reginutė |
+| `*liepa*` | LIEPA synthesizer, Vilnius University (2013–2015) | engine BSD-2; voices published free of charge by the LIEPA project |
+| `*edge*` | Microsoft Azure neural voices Ona / Leonas via edge-tts | Microsoft's terms; shown here for research comparison only |
+| `*speecht5*` | [Arch10/speecht5_tts_voxpopuli_lt](https://huggingface.co/Arch10/speecht5_tts_voxpopuli_lt) | MIT |
+
+## Texts (`texts/`)
+- `mazasis-princas*`: a short quotation from the Lithuanian translation of Antoine de Saint-Exupéry's
+  *Le Petit Prince* („Mažasis princas“), used as a citation for research and review. The rights to the translation
+  belong to its owners.
+- `namo-*`: our own test sentences.
+
+## Tools and data used
+- kirtis, MIT: https://github.com/Algiras/kirtis
+- Piper / piper1-gpl, GPL-3.0: https://github.com/OHF-Voice/piper1-gpl (training code is downloaded, not included)
+- LIEPA TTS corpus, CC BY 4.0: https://huggingface.co/datasets/meldynamics/liepa-tts
+- svogunas/g2p-lt-lexicon, CC BY 4.0
+- laba-diena-tts (LIEPA engine port), BSD-2: https://github.com/aleksas/laba-diena-tts

@@ -1,0 +1,92 @@
+# Training Lithuanian Piper voices (cloud GPU)
+
+Synthesis runs fine on a CPU (see [../benchmarks](../benchmarks/README.md)); **training needs a GPU**.
+This folder is the recipe for training our own Lithuanian voices on a rented cloud GPU or any
+Linux machine with an NVIDIA card.
+
+> Status: the data preparation is tested on CPU. The GPU steps have **not been run yet**.
+> They follow Piper's own training guide (piper1-gpl, Piper 1.9). Expect to fix small things on
+> the first run; please open an issue or PR when you do.
+
+## Data: the LIEPA TTS corpus
+
+[`meldynamics/liepa-tts`](https://huggingface.co/datasets/meldynamics/liepa-tts) is Vilnius
+University's LIEPA studio corpus: **20,180 clips, 13.2 h, CC BY 4.0** (commercial use allowed with attribution).
+
+| Voice | Gender, age | Clips | Hours (approx.) |
+|---|---|---|---|
+| Aistė | female, 22–24 | 5,019 | 3.6 |
+| Edvardas | male, 23–25 | 5,018 | 3.2 |
+| Regina | female, 64–66 | 5,124 | 3.0 |
+| Vladas | male, 64–66 | 5,019 | 3.4 |
+
+Each clip comes with a corrected transcript **and stress-marked text**. `prepare_liepa.py` turns the
+stress marks into Piper phonemes with the three Lithuanian pitch accents (ˈ acute, ˌ circumflex,
+ˋ short), so the trained voice follows stress marks written into the input text. That's the main fix
+for wrong accentuation (see the article).
+
+About 3 h per speaker is enough to **fine-tune** an existing voice, not to train one from scratch.
+
+## The steps
+
+```bash
+# 0. On the GPU machine, from the repo root
+bash training/setup_cloud.sh
+
+# 1. Data (CPU work: download ~2 GB, write wavs + metadata.csv)
+python training/prepare_liepa.py --speakers Edvardas --out data/edvardas
+#    all four voices as one multi-speaker model:
+python training/prepare_liepa.py --speakers Aiste Edvardas Regina Vladas --out data/all
+
+# 2. A base checkpoint to warm-start from
+bash training/download_base.sh pl-m        # or: ru, en, pl-f
+
+# 3. Train (2,000 epochs is Piper's recipe for fine-tunes on under 5 h)
+bash training/train.sh lt_edvardas data/edvardas checkpoints/pl/pl_PL/darkman/medium/*.ckpt 2000 32
+
+# 4. Export to ONNX + config that Piper >= 1.9 reads with its Lithuanian phonemizer
+bash training/export.sh lt_edvardas runs/lt_edvardas/lightning_logs/version_0/checkpoints/<best>.ckpt
+
+# 5. Listen, on any CPU
+python synthesis/piper_accented.py voices/lt_edvardas.onnx texts/mazasis-princas.accented.txt test.wav
+```
+
+Monitor with TensorBoard: `tensorboard --logdir runs/`. Listen to checkpoints along the way;
+`val_mel` alone doesn't tell you whether stress and intonation sound right.
+
+## Experiments worth running
+
+1. **Base checkpoint.** Reginutė was warm-started from the Russian `ru_RU-irina-medium`, and
+   listeners hear a Russian colouring in it. Ingutė, fine-tuned further from Reginutė, sounds better.
+   Train the same speaker from `ru`, `pl-*` and `en` and compare by ear.
+2. **One speaker vs. all four.** A multi-speaker model trained on all 13 h may sound more natural
+   for every voice than four separate 3 h fine-tunes.
+3. **Corpus stress vs. dictionary stress.** `prepare_liepa.py --plain` ignores the corpus marks.
+   Compare how well each voice obeys stress marks in the input.
+4. **Beyond Piper "medium".** Piper is small and fast but sounds slightly mechanical. A larger
+   model (e.g. Piper "high", StyleTTS2-family models) may sound more natural. Check the licence of
+   the base weights first: many strong open TTS models are non-commercial.
+
+## Rough cost
+
+Unknown until the first run. Measure the time per epoch in the first hour and multiply by the planned
+epochs. Piper fine-tunes typically take from several hours to a day or two on one modern GPU.
+Please add real numbers to this file after a run (GPU type, batch size, epoch time, total cost).
+
+## Speakers are real people
+
+The corpus names its speakers, and some are well-known actors. The CC BY 4.0 licence covers the
+recordings, but a voice that is recognizably a specific person can raise personality-rights questions,
+especially in advertising. Credit the corpus, label output as AI-generated (EU AI Act, Art. 50), and
+take care with voices of public figures.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `setup_cloud.sh` | apt packages, piper1-gpl training install, CUDA check |
+| `prepare_liepa.py` | corpus → `wavs/` + `metadata.csv` (IPA with Lithuanian accents) |
+| `lt_phoneme_id_map.json` | Piper's default IPA map + `ˋ` = 166 (same as Reginutė/Ingutė) |
+| `download_base.sh` | base checkpoints from `rhasspy/piper-checkpoints` |
+| `train.sh` | fine-tune command (single or multi-speaker) |
+| `export.sh` | ONNX export + Lithuanian config |

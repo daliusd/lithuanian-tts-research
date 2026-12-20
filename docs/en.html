@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lithuanian text-to-speech: what works for free, on a plain CPU</title>
+<meta name="description" content="A hands-on comparison of Lithuanian TTS: Piper (Ingutė, Reginutė), LIEPA, Microsoft, SpeechT5. Audio samples, the stress (accentuation) problem and fixes, CPU speed, licences, and a plan to train new voices.">
+<meta property="og:title" content="Lithuanian text-to-speech: what works for free">
+<meta property="og:description" content="Audio samples, accentuation fixes, CPU benchmarks and a training plan for Lithuanian TTS.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p class="lang"><a href="index.html">Lietuviškai</a></p>
+<p class="meta">20 December 2026 · <a href="https://github.com/daliusd">Dalius Dobravolskas</a> · <a href="https://github.com/daliusd/lithuanian-tts-research">code on GitHub</a></p>
+
+<h1>Lithuanian text-to-speech: what works for free, on a plain CPU</h1>
+<p class="lead">English has many excellent open TTS models. Lithuanian has only a handful. I tried every one I could find and wrote down what I learned. I'm also looking for people who want to work on this together.</p>
+
+<div class="box">
+<strong>In short</strong>
+<ul>
+<li><strong>Best sounding: Ingutė</strong> (a Piper voice). It's offline and free, and commercial use is allowed. It sounds slightly mechanical.</li>
+<li><strong>The biggest problem is stress (accentuation).</strong> It can be fixed to a large degree: mark stress with <a href="https://github.com/Algiras/kirtis">kirtis</a>, keep a fixes lexicon, and use an engine that obeys stress marks.</li>
+<li><strong>A CPU is enough.</strong> A 2019 laptop CPU makes 34 seconds of speech in 3 seconds.</li>
+<li><strong>There is enough open data to train new voices:</strong> Vilnius University's LIEPA corpus, 13.2 h, CC BY 4.0. Training needs a GPU, and a recipe is ready.</li>
+</ul>
+</div>
+
+<h2>Test text</h2>
+<p>All samples read the same excerpt from <em>The Little Prince</em> (Lithuanian translation), the scene with the merchant selling thirst-quenching pills.</p>
+<p class="meta">Quoted for research purposes. All audio is AI-generated; no human voice is recorded here.</p>
+
+<h2>Samples</h2>
+<h3>Piper: Ingutė and Reginutė (offline)</h3>
+<p><a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> got its first Lithuanian voices in 2026, trained by a volunteer, Robertas. Piper 1.9 ships a Lithuanian stress dictionary (189k word forms). Reginutė was warm-started from a Russian voice, and it sounds a bit Russian. Ingutė, fine-tuned further from Reginutė, sounds better.</p>
+<table>
+<tr><th>Voice</th><th>Dictionary stress</th><th>kirtis + fixes</th></tr>
+<tr><td>Ingutė</td><td><audio controls preload="none" src="samples/prince-08-piper-ingute-plain.mp3"></audio></td><td><audio controls preload="none" src="samples/prince-09-piper-ingute-kirtis.mp3"></audio></td></tr>
+<tr><td>Reginutė</td><td><audio controls preload="none" src="samples/prince-06-piper-reginute-plain.mp3"></audio></td><td><audio controls preload="none" src="samples/prince-07-piper-reginute-kirtis.mp3"></audio></td></tr>
+</table>
+
+<h3>Microsoft Ona and Leonas</h3>
+<p>Microsoft's neural voices, via edge-tts (for commercial use, go through Azure). Leonas sounds better than Ona: good enough, but not great. They ignore stress marks but respond to <em>doubled vowels</em> (<code>naamo</code>, <code>namoo</code>).</p>
+<table>
+<tr><th>Voice</th><th>Plain text</th><th>Stressed (long vowels doubled)</th></tr>
+<tr><td>Leonas</td><td><audio controls preload="none" src="samples/prince-02-edge-leonas-plain.mp3"></audio></td><td><audio controls preload="none" src="samples/prince-04-edge-leonas-doubled-long.mp3"></audio></td></tr>
+<tr><td>Ona</td><td><audio controls preload="none" src="samples/prince-01-edge-ona-plain.mp3"></audio></td><td><audio controls preload="none" src="samples/prince-03-edge-ona-doubled-long.mp3"></audio></td></tr>
+</table>
+
+<h3>LIEPA (Vilnius University, 2015)</h3>
+<p>A state-funded unit-selection synthesizer. It stitches together pieces of real studio recordings, so the timbre is real, but you can hear the joins. I compiled its BSD-licensed code on macOS.</p>
+<table>
+<tr><td>Regina</td><td><audio controls preload="none" src="samples/prince-12-liepa-regina.mp3"></audio></td><td>Aistė</td><td><audio controls preload="none" src="samples/prince-12-liepa-aiste.mp3"></audio></td></tr>
+<tr><td>Edvardas</td><td><audio controls preload="none" src="samples/prince-12-liepa-edvardas.mp3"></audio></td><td>Vladas</td><td><audio controls preload="none" src="samples/prince-12-liepa-vladas.mp3"></audio></td></tr>
+</table>
+
+<h3>Others</h3>
+<table>
+<tr><td>Ingutė on sherpa-onnx (Android engine), stock espeak stress</td><td><audio controls preload="none" src="samples/prince-10-sherpa-ingute-stock-espeak.mp3"></audio></td></tr>
+<tr><td>Same, with the <a href="https://huggingface.co/RobertasTa/android-lt">android-lt</a> stress dictionary</td><td><audio controls preload="none" src="samples/prince-11-sherpa-ingute-android-fix.mp3"></audio></td></tr>
+<tr><td>SpeechT5 fine-tuned on European Parliament speech (hobby quality)</td><td><audio controls preload="none" src="samples/prince-13-speecht5.mp3"></audio></td></tr>
+</table>
+
+<h2>The stress problem</h2>
+<p>Lithuanian has free, mobile stress and three pitch accents, and the same spelling can be two words: <em>namõ</em> "homewards" vs <em>nãmo</em> "of the house". Every engine gets some of these wrong, and wrong stress is what makes synthetic Lithuanian sound off.</p>
+<p>Test sentence: "Vakare jis grįžo <strong>namõ</strong>. Prie <strong>nãmo</strong> stovėjo medis."</p>
+<table>
+<tr><th></th><th>Plain</th><th>Stress marks</th><th>Doubled vowel</th></tr>
+<tr><td>Piper</td><td><audio controls preload="none" src="samples/namo-piper-plain.mp3"></audio></td><td><audio controls preload="none" src="samples/namo-piper-marks-right.mp3"></audio><br>✅ obeys</td><td>–</td></tr>
+<tr><td>Leonas</td><td><audio controls preload="none" src="samples/namo-edge-plain.mp3"></audio></td><td><audio controls preload="none" src="samples/namo-edge-marks-ignored.mp3"></audio><br>❌ ignored</td><td><audio controls preload="none" src="samples/namo-edge-doubling.mp3"></audio><br>✅ works</td></tr>
+</table>
+<p>Automatic stress marking: <a href="https://github.com/Algiras/kirtis">kirtis</a> (MIT, uses context) gets about 97% of words right on hand-stressed literary text, by its authors' measurement. On a 70-word excerpt that still leaves a couple of errors. I heard two, <em>troškùlį</em> → <em>trõškulį</em> and <em>nebesijáuti</em> → <em>nebesijautì</em>, and <a href="https://github.com/Algiras/kirtis/issues/4">reported them</a>. A <a href="https://github.com/daliusd/lithuanian-tts-research/blob/main/lexicon/lt-stress-fixes.json">fixes lexicon</a> corrects them in the meantime. Proofreading the stressed text before synthesis is far easier than catching errors by ear.</p>
+
+<h2>Speed on a CPU</h2>
+<p>Intel i7-8569U (2019 laptop), no GPU, including program start-up and model loading:</p>
+<table>
+<tr><th>Step</th><th>Time</th><th>Speech</th></tr>
+<tr><td>kirtis stress marking</td><td class="num">9.4 s</td><td class="num">–</td></tr>
+<tr><td>Piper Ingutė</td><td class="num">3.0 s</td><td class="num">35.9 s</td></tr>
+<tr><td>Piper Reginutė</td><td class="num">3.0 s</td><td class="num">33.5 s</td></tr>
+<tr><td>Ingutė via sherpa-onnx</td><td class="num">3.4 s</td><td class="num">34.8 s</td></tr>
+<tr><td>LIEPA</td><td class="num">1.6 s</td><td class="num">34.0 s</td></tr>
+<tr><td>SpeechT5</td><td class="num">51.3 s</td><td class="num">53.4 s</td></tr>
+</table>
+
+<h2>Next: training new voices</h2>
+<p>The <a href="https://huggingface.co/datasets/meldynamics/liepa-tts">LIEPA TTS corpus</a> has 20,180 clips (13.2 h) from four speakers, with corrected <em>stress-marked</em> transcripts, under CC BY 4.0. About 3 h per speaker is enough to fine-tune an existing voice. The <a href="https://github.com/daliusd/lithuanian-tts-research/tree/main/training">training folder</a> has a cloud-GPU recipe: data preparation that keeps the corpus stress (tested), Piper training and export scripts, and planned experiments. These cover which base voice sounds least foreign, one speaker vs all four, and whether a larger model can beat Piper medium's mechanical sound.</p>
+
+<h2>Join in</h2>
+<p class="cta">If you care about Lithuanian speech synthesis, accentuation or voice training, get in touch. I'm looking for people to learn with, run experiments, or share GPU time and experience. Use the <a href="https://github.com/daliusd/lithuanian-tts-research/discussions">discussions</a> or open an <a href="https://github.com/daliusd/lithuanian-tts-research/issues">issue</a>.</p>
+<p>Thanks to Robertas (Reginutė, Ingutė, <a href="https://github.com/RobertasTa/awesome-lithuanian-speech">awesome-lithuanian-speech</a>), the kirtis author, the Vilnius University LIEPA team, and the Piper developers.</p>
+
+<footer>All audio is synthetic. Code: MIT; third-party material: see <a href="https://github.com/daliusd/lithuanian-tts-research/blob/main/THIRD_PARTY.md">THIRD_PARTY.md</a>. Research done with the help of Claude Code.</footer>
+</main>
+</body>
+</html>
