@@ -27,6 +27,26 @@ for wrong accentuation (see the article).
 
 About 3 h per speaker is enough to **fine-tune** an existing voice, not to train one from scratch.
 
+## Data: one SING speaker (CLARIN-LT)
+
+SING has more audio per speaker than LIEPA: speaker SAU has 9,907 studio sentences, about 14 h.
+Its transcripts carry no stress marks, so they go through the stress review first
+(`sing_review.py`, `sing_prosody.py`, dictionary and Wikipedia checks, the listening page).
+`sing_review.py apply` writes `accented.reviewed.tsv`; `prepare_sing.py` turns that into Piper data.
+
+```bash
+python training/sing_review.py apply data/sing/sau --follow-audio 3 --exclude-conflicts 1.5
+python training/prepare_sing.py data/sing/sau/accented.reviewed.tsv data/sing/sau/wavs \
+    --textgrids SING/sau --out data/sau
+# SAU: 9,797 clips, 12.5 h after trimming silence; 50 sentences held out for listening
+# (data/sau/holdout.csv), 24 clips over 20 s dropped, 36 left out by --exclude-conflicts
+bash training/train.sh lt_sau data/sau <base>.ckpt 800 32   # 10-15 h -> 650-850 epochs
+```
+
+**Licence:** NewGenLTU OpenRAIL-D. Synthesizing a natural person's voice needs that person's prior
+informed consent, and output must be disclosed as synthetic. Train for research, but don't publish
+or share a SING voice before the corpus owners confirm consent. One SING speaker is a child.
+
 ## The steps
 
 ```bash
@@ -86,6 +106,8 @@ take care with voices of public figures.
 |---|---|
 | `setup_cloud.sh` | apt packages, piper1-gpl training install, CUDA check |
 | `prepare_liepa.py` | corpus → `wavs/` + `metadata.csv` (IPA with Lithuanian accents) |
+| `prepare_sing.py` | reviewed SING text + wavs → `wavs/` (silence trimmed) + `metadata.csv` + `holdout.csv` |
+| `sing_review.py` and friends | stress review of SING transcripts (see the docstrings) |
 | `lt_phoneme_id_map.json` | Piper's default IPA map + `ˋ` = 166 (same as Reginutė/Ingutė) |
 | `download_base.sh` | base checkpoints from `rhasspy/piper-checkpoints` |
 | `train.sh` | fine-tune command (single or multi-speaker) |

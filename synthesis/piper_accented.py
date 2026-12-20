@@ -60,11 +60,48 @@ def ortho_accent(token: str):
     return plain, found, group + 1
 
 
+def letter_groups(plain: str):
+    """Vowel runs of a word's spelling: vaikai -> ["ai", "ai"]."""
+    return re.findall(r"[aąeęėiįyouųū]+", plain.lower())
+
+
+def ipa_group_index(plain: str, ipa: str, letter_index: int):
+    """IPA vowel group that holds the spelling's vowel group `letter_index`.
+
+    espeak-ng splits some diphthongs ending in i into two groups joined by j
+    (vaikai -> vaːjɪkai, laiką -> laːjɪkaː), so counting letters points one group
+    too early after each split. Walk both sequences and let a vowel run take two
+    IPA groups where espeak wrote "...j" between them. A soft-sign i before a vowel
+    (asociacija -> asoːtsʲijatsʲɪja) is split the same way; there the accent belongs to
+    the second part. None if the two can't be matched."""
+    letters = letter_groups(plain)
+    clean = "".join(c for c in ipa if c not in pl.STRESS_MARKS)
+    starts = pl.ipa_vowel_groups(clean)
+    extra = len(starts) - len(letters)
+    if extra == 0:
+        return letter_index
+    g, first = 0, []
+    for lg in letters:
+        if (extra > 0 and len(lg) > 1 and g + 1 < len(starts)
+                and "j" in clean[starts[g]:starts[g + 1]]):
+            soft = lg[0] == "i" and lg[1] != "e"  # ia, iu, io... (not the diphthong ie)
+            first.append(g + 1 if soft else g)
+            g += 2
+            extra -= 1
+        else:
+            first.append(g)
+            g += 1
+    if extra != 0 or g != len(starts):
+        return None
+    return first[letter_index]
+
+
 class AccentAwarePhonemizer(pl.LithuanianPhonemizer):
     def __init__(self, *a, lexicon=None, show=False, **kw):
         super().__init__(*a, **kw)
         self.lexicon = lexicon or {}
         self.show = show
+        self.unaligned = 0  # marked words whose syllables could not be matched to the IPA
 
     def phonemize_sentence(self, sentence: str) -> str:
         pieces = []
@@ -80,11 +117,14 @@ class AccentAwarePhonemizer(pl.LithuanianPhonemizer):
                 _, forced, n_groups = ortho_accent(self.lexicon[word.lower()])
             ipa = self.phonemize_word(word)
             if forced is not None:
-                clean = "".join(c for c in ipa if c not in pl.STRESS_MARKS)
-                if len(pl.ipa_vowel_groups(clean)) != n_groups:
+                g = ipa_group_index(word, ipa, forced[0])
+                if g is None:
+                    self.unaligned += 1
+                    clean = "".join(c for c in ipa if c not in pl.STRESS_MARKS)
                     print(f"  ! {token}: spelling has {n_groups} vowel groups, "
                           f"IPA '{clean}' differs - check the result", file=sys.stderr)
-                ipa = pl.place_accent(ipa, forced[0], forced[1])
+                    g = forced[0]
+                ipa = pl.place_accent(ipa, g, forced[1])
             if self.show:
                 print(f"  {token:<18} {ipa}{'   <- forced' if forced else ''}")
             pieces.append(ipa + punct)
