@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""A listening page for the stress review: hear each doubtful word and pick its stress.
+
+  python training/sing_listen.py page METADATA KIRTIS.json TEXTGRID_DIR VDU.json DIR
+  python -m http.server --directory DIR 8000      # then open http://localhost:8000/listen.html
+  python training/sing_listen.py merge DIR decisions.json
+
+page: DIR is the sing_review.py output folder, with the speaker's recordings in DIR/wavs/.
+listen.html lists the open rows of words.tsv and contexts.tsv (empty fix, tier 1-8), the rows with a
+"listen" note first. For every word it plays the word alone and in its sentence, shows each candidate
+stress with which tool proposed it and how strongly the recording backs it (pitch model,
+training/sing_prosody.py, via DIR/audio.json). Decisions stay in the browser until exported.
+merge: writes exported decisions into the fix column with the note "listened", so
+sing_review.py apply treats them as your own fixes: --follow-audio never overrides them.
+"""
+import argparse
+import collections
+import csv
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sing_review as sr  # noqa: E402
+
+MAX_EXAMPLES = 4
+
+
+def order(r):
+    listen = "listen" in r.get("note", "")
+    t = int(r["tier"])
+    # tier 3 last: VDU and the recording already agree there
+    return (not listen, {2: 0, 1: 1, 4: 2, 5: 3, 6: 4, 7: 5, 8: 6, 3: 7}.get(t, 8), -int(r.get("count") or 1))
+
+
+def page(a):
+    meta = sr.read_metadata(a.metadata)
+    k = json.load(open(a.kirtis, encoding="utf-8"))
+    per = sr.tokens_by_sentence([t for _, t in meta], k["tokens"])
+    vdu = {}
+    for uid, ws in json.load(open(a.vdu, encoding="utf-8")).items():
+        for at, w, acc, kind in ws:
+            vdu[(uid, at)] = (acc, kind)
+    audio_path = os.path.join(a.dir, "audio.json")
+    audio = json.load(open(audio_path, encoding="utf-8")) if os.path.exists(audio_path) else {}
+
+    # every occurrence: times from the TextGrid word tier, audio stress log-probs from audio.json
+    occ = {}
+    by_word = collections.defaultdict(list)
+    for (uid, text), toks in zip(meta, per):
+        tg = os.path.join(a.textgrids, uid + ".TextGrid")
+        if not os.path.exists(tg):
+            continue
+        words = [w for w in sr.read_tiers(tg)[1] if w[2]]
+        toks = [(at, t) for at, t in toks if re.search(r"[^\W\d_]", t["word"])]
+        if [t["word"].lower() for _, t in toks] != [w[2] for w in words]:
+            continue
+        starts = {m.start(): n for n, m in enumerate(sr.WORD_RE.finditer(text))}
+        for (at, t), (s, e, _) in zip(toks, words):
+            n = starts.get(at)
+            x = audio.get(uid, {}).get(str(n)) if n is not None else None
+            o = {"id": uid, "at": at, "len": len(t["word"]), "s": round(s, 3), "e": round(e, 3),
+                 "sentence": text, "kirtis": t["kirtis"],
+                 "vdu": vdu.get((uid, at), (None, None))[0],
+                 "alts": [v["kirtis"] for v in t.get("variants", [])],
+                 "lp": x["lp"] if x else None}
+            occ[(uid, at)] = o
+            by_word[t["word"].lower()].append(o)
+
+    def candidates(os_, extra=()):
+        seen = collections.OrderedDict()
+        for o in os_:
+            for form, who in [(o["kirtis"], "kirtis"), (o["vdu"], "VDU")] + [(f, "kirtis alt.") for f in o["alts"]]:
+                if form:
+                    key = sr.norm_form(form)
+                    seen.setdefault(key, {"form": form.lower(), "by": []})
+                    if who not in seen[key]["by"]:
+                        seen[key]["by"].append(who)
+        for f in extra:
+            if f:
+                seen.setdefault(sr.norm_form(f), {"form": f.lower(), "by": ["sheet"]})
+        return list(seen.values())
+
+    items = []
+    rows = [r for r in csv.DictReader(open(os.path.join(a.dir, "words.tsv"), encoding="utf-8"), delimiter="\t")
+            if not r["fix"].strip() and int(r["tier"]) <= 8]
+    for r in sorted(rows, key=order):
+        os_ = by_word.get(r["word"], [])
+        if not os_:
+            continue
+        ex = sorted(os_, key=lambda o: o["id"] != r["example_id"])[:MAX_EXAMPLES]
+        items.append({"kind": "word", "key": r["word"], "tier": int(r["tier"]), "reason": r["reason"],
+                      "count": int(r["count"]), "note": r["note"], "homograph": bool(r["homograph"]),
+                      "cands": candidates(os_, r["vdu_suggests"].split()), "examples": ex})
+    crow = [r for r in csv.DictReader(open(os.path.join(a.dir, "contexts.tsv"), encoding="utf-8"), delimiter="\t")
+            if not r["fix"].strip() and int(r["tier"]) <= 8]
+    for r in sorted(crow, key=order):
+        o = occ.get((r["id"], int(r["char"])))
+        if not o:
+            continue
+        items.append({"kind": "context", "key": f"{r['id']}@{r['char']}", "tier": int(r["tier"]),
+                      "reason": r["reason"] + " (homograph: decide for this sentence)", "count": 1,
+                      "note": r["note"], "homograph": True, "cands": candidates([o]), "examples": [o]})
+
+    html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sing_listen.html"), encoding="utf-8").read()
+    data = json.dumps({"items": items}, ensure_ascii=False).replace("</", "<\\/")
+    out = os.path.join(a.dir, "listen.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html.replace("/*DATA*/null", data))
+    print(f"wrote {out}: {sum(i['kind'] == 'word' for i in items)} words, "
+          f"{sum(i['kind'] == 'context' for i in items)} homograph sentences")
+
+
+def merge(a):
+    dec = json.load(open(a.decisions, encoding="utf-8"))
+    n = collections.Counter()
+    for name, keyf in (("words.tsv", lambda r: r["word"]), ("contexts.tsv", lambda r: f"{r['id']}@{r['char']}")):
+        path = os.path.join(a.dir, name)
+        rows = list(csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"))
+        for r in rows:
+            d = dec.get(keyf(r))
+            if d and d.get("fix"):
+                r["fix"] = d["fix"]
+                r["note"] = "listened" + (f": {d['note']}" if d.get("note") else "")
+                n[name] += 1
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        os.replace(tmp, path)
+    print(f"merged {n['words.tsv']} word and {n['contexts.tsv']} sentence decisions")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("page")
+    for x in ("metadata", "kirtis", "textgrids", "vdu", "dir"):
+        p.add_argument(x)
+    m = sub.add_parser("merge")
+    m.add_argument("dir")
+    m.add_argument("decisions")
+    a = ap.parse_args()
+    page(a) if a.cmd == "page" else merge(a)
+
+
+if __name__ == "__main__":
+    main()

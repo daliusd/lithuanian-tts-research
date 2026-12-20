@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<title>Stress review: listen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e2e0da;
+    --accent: #2f5d8a; --accent-soft: #e4edf6; --good: #2e7d4f; --good-soft: #e3f2e8; --warn: #9a6a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1a1a19; --card: #242422; --ink: #ecebe7; --muted: #a09e98; --line: #3a3936;
+            --accent: #8db4dc; --accent-soft: #2a3540; --good: #7cc79b; --good-soft: #233428; --warn: #e0b34a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 20px;
+           display: flex; gap: 14px; align-items: center; flex-wrap: wrap; z-index: 2; }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; font-weight: 600; }
+  .progress { flex: 1; min-width: 160px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .progress > div { height: 100%; background: var(--good); width: 0; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+  button, select, input[type=text] { font: inherit; color: inherit; }
+  button { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  select, input[type=text] { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  main { max-width: 860px; margin: 22px auto; padding: 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+  .meta { color: var(--muted); font-size: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .word { font-size: 34px; font-weight: 600; margin: 4px 0 2px; letter-spacing: .01em; }
+  .note { margin: 8px 0 0; padding: 8px 12px; background: var(--accent-soft); border-radius: 6px; font-size: 14px; }
+  .examples { margin: 18px 0 6px; display: grid; gap: 8px; }
+  .ex { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+  .ex.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .ex .btns { display: flex; gap: 6px; align-items: start; }
+  .ex .sent { font-size: 15px; }
+  .ex mark { background: var(--accent-soft); color: inherit; padding: 0 2px; border-radius: 3px; font-weight: 600; }
+  .ex .said { grid-column: 2; color: var(--muted); font-size: 13px; }
+  .cands { display: grid; gap: 8px; margin-top: 16px; }
+  .cand { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 12px; text-align: left;
+          padding: 10px 14px; border-radius: 8px; }
+  .cand .key { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cand .form { font-size: 22px; font-weight: 600; }
+  .cand .by { color: var(--muted); font-size: 13px; margin-left: 8px; font-weight: 400; }
+  .cand.chosen { background: var(--good-soft); border-color: var(--good); }
+  .support { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { width: 90px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); }
+  .row { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .row input[type=text] { flex: 1; min-width: 180px; }
+  .nav { display: flex; justify-content: space-between; margin-top: 18px; }
+  .keys { color: var(--muted); font-size: 13px; margin-top: 18px; line-height: 1.8; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: 12px ui-monospace, monospace; background: var(--card); }
+  .status { font-size: 13px; color: var(--warn); min-height: 1.2em; margin-top: 8px; }
+  .done-tag { color: var(--good); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stress review</h1>
+  <select id="filter" title="Which rows to show">
+    <option value="open">Undecided</option>
+    <option value="all">All</option>
+    <option value="decided">Decided</option>
+  </select>
+  <select id="tier" title="Tier"><option value="">All tiers</option></select>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="count" id="count"></span>
+  <button id="import" title="Load decisions exported earlier">Import</button>
+  <button id="export" title="Download decisions.json for sing_listen.py merge">Export</button>
+  <input type="file" id="file" accept=".json" hidden>
+</header>
+<main>
+  <div class="card" id="card"></div>
+  <div class="keys">
+    <kbd>Space</kbd> word &nbsp; <kbd>S</kbd> sentence &nbsp; <kbd>↑</kbd><kbd>↓</kbd> other example &nbsp;
+    <kbd>1</kbd>–<kbd>9</kbd> choose and go on &nbsp; <kbd>U</kbd> unsure &nbsp; <kbd>←</kbd><kbd>→</kbd> previous / next &nbsp;
+    <kbd>E</kbd> type a form
+  </div>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const STORE = "sing-listen-v1";
+const dec = JSON.parse(localStorage.getItem(STORE) || "{}");
+const save = () => localStorage.setItem(STORE, JSON.stringify(dec));
+const items = DATA.items;
+let view = [], pos = 0, exIdx = 0;
+
+const ACC = new Set(["̀", "́", "̃"]);
+const VOW = new Set([..."aeiouy"]);
+function stressedIndex(form) {
+  let groups = 0, si = null, prev = false;
+  for (const c of form.toLowerCase().normalize("NFD")) {
+    if (ACC.has(c)) si = Math.max(groups - 1, 0);
+    else if (!/\p{M}/u.test(c)) { const v = VOW.has(c); if (v && !prev) groups++; prev = v; }
+  }
+  return [si, groups];
+}
+function support(form, ex) {
+  if (!ex.lp) return null;
+  const [si, n] = stressedIndex(form);
+  if (si === null || n !== ex.lp.length) return null;
+  return Math.exp(ex.lp[si]);
+}
+
+// audio: decode each recording once, play exact segments
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const buffers = new Map();
+let playing = null;
+async function getBuffer(id) {
+  if (!buffers.has(id)) {
+    buffers.set(id, fetch(`wavs/${id}.wav`).then(r => {
+      if (!r.ok) throw new Error(`wavs/${id}.wav: ${r.status}`);
+      return r.arrayBuffer();
+    }).then(b => ctx.decodeAudioData(b)));
+    if (buffers.size > 60) buffers.delete(buffers.keys().next().value);
+  }
+  return buffers.get(id);
+}
+async function play(ex, whole) {
+  try {
+    if (ctx.state === "suspended") await ctx.resume();
+    const buf = await getBuffer(ex.id);
+    if (playing) try { playing.stop(); } catch (e) {}
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.connect(ctx.destination);
+    if (whole) src.start(0);
+    else { const s = Math.max(0, ex.s - 0.12); src.start(0, s, Math.min(buf.duration, ex.e + 0.12) - s); }
+    playing = src;
+    status("");
+  } catch (e) { status(`Can't play audio (${e.message}). Serve the folder with python -m http.server.`); }
+}
+function status(t) { const el = document.getElementById("status"); if (el) el.textContent = t; }
+
+function buildView() {
+  const f = document.getElementById("filter").value, t = document.getElementById("tier").value;
+  view = items.filter(it => (!t || String(it.tier) === t) &&
+    (f === "all" || (f === "open") === !dec[it.key]));
+  pos = Math.min(pos, Math.max(0, view.length - 1));
+}
+function progress() {
+  const done = items.filter(it => dec[it.key]).length;
+  document.getElementById("bar").style.width = (100 * done / items.length) + "%";
+  document.getElementById("count").textContent = `${done} / ${items.length} decided` + (view.length ? ` · ${pos + 1} of ${view.length} shown` : "");
+}
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "class" ? e.className = v : k.startsWith("on") ? e[k] = v : e.setAttribute(k, v);
+  for (const c of kids) e.append(c);
+  return e;
+}
+function render() {
+  progress();
+  const card = document.getElementById("card");
+  card.replaceChildren();
+  if (!view.length) { card.append(el("p", {}, "Nothing to show with these filters.")); return; }
+  const it = view[pos];
+  exIdx = Math.min(exIdx, it.examples.length - 1);
+  const d = dec[it.key];
+  card.append(
+    el("div", { class: "meta" }, el("span", {}, `Tier ${it.tier}: ${it.reason}`),
+       el("span", {}, `${it.count}× in the corpus`), d ? el("span", { class: "done-tag" }, d.fix ? `✓ ${d.fix}` : "unsure") : ""),
+    el("div", { class: "word" }, it.examples[0].sentence.substr(it.examples[0].at, it.examples[0].len)));
+  if (it.note) card.append(el("div", { class: "note" }, it.note));
+  const exs = el("div", { class: "examples" });
+  it.examples.forEach((ex, i) => {
+    const s = ex.sentence;
+    const sent = el("div", { class: "sent" }, s.slice(0, ex.at), el("mark", {}, s.substr(ex.at, ex.len)), s.slice(ex.at + ex.len));
+    exs.append(el("div", { class: "ex" + (i === exIdx ? " current" : "") },
+      el("div", { class: "btns" },
+        el("button", { title: "Play the word (Space)", onclick: () => { exIdx = i; render(); play(ex, false); } }, "▶ word"),
+        el("button", { title: "Play the sentence (S)", onclick: () => { exIdx = i; render(); play(ex, true); } }, "▶ sentence")),
+      sent,
+      el("div", { class: "said" }, `kirtis wrote ${ex.kirtis}` + (ex.vdu ? ` · VDU ${ex.vdu}` : ""))));
+  });
+  card.append(exs);
+  const cands = el("div", { class: "cands" });
+  it.cands.forEach((c, i) => {
+    const sups = it.examples.map(ex => support(c.form, ex)).filter(x => x !== null);
+    const sup = sups.length ? sups.reduce((a, b) => a + b, 0) / sups.length : null;
+    cands.append(el("button", { class: "cand" + (d && d.fix === c.form ? " chosen" : ""), onclick: () => choose(c.form) },
+      el("span", { class: "key" }, String(i + 1)),
+      el("span", { class: "form" }, c.form, el("span", { class: "by" }, c.by.join(", "))),
+      sup === null ? el("span", { class: "support" }, "no pitch data") :
+        el("span", { class: "support", title: "How strongly the pitch model hears stress on this syllable, averaged over the examples" },
+           el("span", { class: "bar" }, el("div", { style: `width:${Math.round(sup * 100)}%` })), `${Math.round(sup * 100)}%`)));
+  });
+  card.append(cands);
+  const input = el("input", { type: "text", id: "custom", placeholder: "or type the form you hear, e.g. rùdenį", value: d && d.fix && !it.cands.some(c => c.form === d.fix) ? d.fix : "" });
+  input.onkeydown = e => { if (e.key === "Enter" && input.value.trim()) { e.preventDefault(); choose(input.value.trim()); } e.stopPropagation(); };
+  const noteIn = el("input", { type: "text", id: "dnote", placeholder: "note (optional)", value: d && d.note || "" });
+  noteIn.onkeydown = e => e.stopPropagation();
+  card.append(el("div", { class: "row" }, input, el("button", { onclick: () => input.value.trim() && choose(input.value.trim()) }, "Use"),
+                 el("button", { onclick: unsure, title: "U" }, "Unsure")),
+              el("div", { class: "row" }, noteIn),
+              el("div", { class: "status", id: "status" }),
+              el("div", { class: "nav" }, el("button", { onclick: () => go(-1) }, "← Previous"), el("button", { onclick: () => go(1) }, "Next →")));
+  // fetch the next item's audio early
+  const nxt = view[pos + 1];
+  if (nxt) nxt.examples.forEach(ex => getBuffer(ex.id).catch(() => {}));
+}
+function choose(form) {
+  const it = view[pos];
+  const note = (document.getElementById("dnote") || {}).value || "";
+  dec[it.key] = { fix: form.toLowerCase(), note, kind: it.kind };
+  save(); advance();
+}
+function unsure() {
+  const it = view[pos];
+  dec[it.key] = { fix: "", note: (document.getElementById("dnote") || {}).value || "unsure", kind: it.kind };
+  save(); advance();
+}
+function advance() {
+  if (document.getElementById("filter").value === "open") { buildView(); } else pos = Math.min(pos + 1, view.length - 1);
+  exIdx = 0; render();
+  if (view.length) play(view[pos].examples[0], false);
+}
+function go(d) { pos = Math.max(0, Math.min(view.length - 1, pos + d)); exIdx = 0; render(); }
+
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !view.length) return;
+  const it = view[pos];
+  if (e.key === " ") { e.preventDefault(); play(it.examples[exIdx], false); }
+  else if (e.key === "s" || e.key === "S") play(it.examples[exIdx], true);
+  else if (e.key === "ArrowDown") { e.preventDefault(); exIdx = (exIdx + 1) % it.examples.length; render(); play(it.examples[exIdx], false); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); exIdx = (exIdx - 1 + it.examples.length) % it.examples.length; render(); play(it.examples[exIdx], false); }
+  else if (e.key === "ArrowRight") go(1);
+  else if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === "u" || e.key === "U") unsure();
+  else if (e.key === "e" || e.key === "E") { e.preventDefault(); document.getElementById("custom").focus(); }
+  else if (/^[1-9]$/.test(e.key) && it.cands[+e.key - 1]) choose(it.cands[+e.key - 1].form);
+});
+document.getElementById("filter").onchange = () => { pos = 0; buildView(); render(); };
+document.getElementById("tier").onchange = () => { pos = 0; buildView(); render(); };
+document.getElementById("export").onclick = () => {
+  const out = {};
+  for (const [k, v] of Object.entries(dec)) if (v.fix) out[k] = { fix: v.fix, note: v.note || "" };
+  const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })), download: "decisions.json" });
+  a.click();
+};
+document.getElementById("import").onclick = () => document.getElementById("file").click();
+document.getElementById("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  Object.assign(dec, JSON.parse(await f.text())); save(); buildView(); render();
+};
+const tiers = [...new Set(items.map(i => i.tier))].sort((a, b) => a - b);
+for (const t of tiers) document.getElementById("tier").append(el("option", { value: String(t) }, `Tier ${t}`));
+buildView(); render();
+</script>
+</body>
+</html>
