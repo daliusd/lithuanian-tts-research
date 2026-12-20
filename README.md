@@ -1,13 +1,14 @@
 # Lithuanian text-to-speech research · Lietuviška kalbos sintezė
 
-**🎧 Article with audio samples:** https://daliusd.github.io/lithuanian-tts-research/ ([English](https://daliusd.github.io/lithuanian-tts-research/en.html))
+**🎧 Article with audio samples (in Lithuanian):** https://blogas.ffff.lt/posts/lietuviska-kalbos-sinteze/
+All samples are also in [`samples/`](samples).
 
 A hands-on comparison of free Lithuanian TTS options, focused on the hardest part: **correct
 stress (kirčiavimas)**. It includes the scripts to reproduce every sample on a plain CPU and a recipe for
 **training new Lithuanian voices on a cloud GPU**.
 
 *Lietuviškai:* išbandžiau visus man žinomus lietuviškos kalbos sintezės įrankius ir surašiau, kas veikia,
-kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminčių – žr. [straipsnį](https://daliusd.github.io/lithuanian-tts-research/).
+kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminčių – žr. [straipsnį](https://blogas.ffff.lt/posts/lietuviska-kalbos-sinteze/).
 
 ## Findings
 
@@ -32,7 +33,7 @@ kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminči�
 
 | Folder | What's inside |
 |---|---|
-| [`docs/`](docs) | the article (GitHub Pages) and all MP3 samples |
+| [`samples/`](samples) | all MP3 samples from the article |
 | [`synthesis/`](synthesis/README.md) | how to generate speech with each engine on a CPU, plus stress tools |
 | [`training/`](training/README.md) | cloud-GPU recipe for fine-tuning Lithuanian Piper voices on LIEPA |
 | [`benchmarks/`](benchmarks/README.md) | CPU timings |

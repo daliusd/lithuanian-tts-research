@@ -1,6 +1,6 @@
 # Generating Lithuanian speech on a CPU
 
-Every sample in [`docs/samples`](../docs/samples) was made with the commands below on a 2019 laptop
+Every sample in [`samples`](../samples) was made with the commands below on a 2019 laptop
 CPU (Intel i7-8569U, 4 cores). No GPU is needed. Each engine gets its own virtual environment because
 their dependencies conflict. [uv](https://docs.astral.sh/uv/) keeps that painless.
 

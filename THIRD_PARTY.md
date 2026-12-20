@@ -2,7 +2,7 @@
 
 The code in this repository is MIT (see `LICENSE`). Everything below belongs to its authors.
 
-## Audio samples (`docs/samples/`)
+## Audio samples (`samples/`)
 **All audio here is synthetic (AI-generated), not recorded by a person.**
 
 | Samples | Made with | Licence / terms |
