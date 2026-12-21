@@ -35,6 +35,15 @@ if [ "$(uname)" = Darwin ]; then
 elif [ -n "${PRECISION:-}" ]; then
   EXTRA+=(--trainer.precision "$PRECISION")
 fi
+# Piper names cache files by row number + the first ~48 characters of the phonemes, so after
+# metadata.csv or the wavs change it can reuse stale phonemes/audio: start the cache afresh.
+CACHE=runs/$NAME/cache
+STAMP=$( (cat "$DATA/metadata.csv"; ls -ln "$DATA/wavs") | shasum | cut -d' ' -f1)
+if [ -d "$CACHE" ] && [ "$(cat "$CACHE/.data_stamp" 2>/dev/null)" != "$STAMP" ]; then
+  echo "data changed since the cache was built: clearing $CACHE"
+  rm -rf "$CACHE"
+fi
+mkdir -p "$CACHE"; echo "$STAMP" > "$CACHE/.data_stamp"
 LAST=$(ls -t runs/"$NAME"/lightning_logs/version_*/checkpoints/last.ckpt 2>/dev/null | head -1 || true)
 if [ -n "$LAST" ]; then
   echo "resuming from $LAST"
@@ -50,7 +59,7 @@ python3 -m piper_tts.train fit \
   --data.phoneme_type text \
   --data.phonemes_path "$HERE/lt_phoneme_id_map.json" \
   --data.espeak_voice lt \
-  --data.cache_dir "runs/$NAME/cache" \
+  --data.cache_dir "$CACHE" \
   --data.config_path "runs/$NAME/$NAME.onnx.json" \
   --data.batch_size "$BATCH" \
   --data.validation_split "${VAL_SPLIT:-0.02}" \
