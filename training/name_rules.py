@@ -6,10 +6,10 @@
 Rules (Lithuanian surnames, as VLKK describes them):
   unmarried women  -áitė, -ýtė, -ū́tė, -ùtė: the suffix is always stressed (Petrauskáitė, Jadzýtė);
   married women    -ienė keeps the husband's stress when his surname is class 1 or 2; the suffix
-                   types handled here are always so: -iñskienė, -aũskienė, -ãvičienė, -ẽvičienė, -áitienė;
+                   types handled here are always so: -ìnskienė, -áuskienė, -ãvičienė, -ẽvičienė, -áitienė;
                    a stressed -ienė suffix is always acute: -íenė (kirtis sometimes writes -iẽnė);
-  men              -iñskas, -aũskas are class 2 (ending stressed in instrumental sg. -ù and
-                   accusative pl. -ùs); -ãvičius, -ẽvičius class 1; -áitis class 1.
+  men              -ìnskas, -áuskas are class 1: the suffix keeps its stress in every case
+                   (Petráuskas, Petráusku); -ãvičius, -ẽvičius class 1; -áitis class 1.
 A proposals file adds forms from elsewhere (e.g. an LLM pass over foreign names, which keep the
 stress of their source language: Vancouver -> Vankùveris): {"word": ["form", "why"], ...}.
 
@@ -57,15 +57,13 @@ def rule(word):
     m = re.search(r"(insk|ausk|avič|evič|ait)ien" + CASE_END + "$", w)
     if m:
         s, suf = m.start(), m.group(1)
-        form = {"insk": put(w, s + 1, CIRC), "ausk": put(w, s + 1, CIRC), "avič": put(w, s, CIRC),
+        form = {"insk": put(w, s, GRAVE), "ausk": put(w, s, ACUTE), "avič": put(w, s, CIRC),
                 "evič": put(w, s, CIRC), "ait": put(w, s, ACUTE)}[suf]
         return form, f"married woman's surname from -{suf}-: the husband's stem stress is kept (class 1/2)"
     m = re.search(r"(insk|ausk)(as|o|ui|ą|u|e|ai|ų|ams|us|uose|ais)$", w)
     if m:
-        s, end = m.start(), m.group(2)
-        if end in ("u", "us"):  # instrumental sg. / accusative pl. of class 2: ending stressed
-            return put(w, len(w) - len(end), GRAVE), f"-{m.group(1)}as is class 2: -{end} stressed"
-        return put(w, s + 1, CIRC), f"-{m.group(1)}as is class 2: stem -{m.group(1)}- stressed"
+        s = m.start()
+        return put(w, s, GRAVE if m.group(1) == "insk" else ACUTE), f"-{m.group(1)}as is class 1: stem stress kept"
     m = re.search(r"(avič|evič)(ius|iaus|iui|ių|iumi|iuje|iai|iams|ius|iais)$", w)
     if m:
         return put(w, m.start(), CIRC), f"-{m.group(1)}ius is class 1: stem stress kept"
