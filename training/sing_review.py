@@ -505,6 +505,9 @@ def apply(a):
         manual_words = {r["word"] for r in csv.DictReader(
             open(os.path.join(a.dir, "words.tsv"), encoding="utf-8"), delimiter="\t")
             if r["fix"].strip() and not r["note"].startswith("LLM")}
+        # sentences checked by ear and said as written (sing_listen.py readmit)
+        rp = os.path.join(a.dir, "readmit.txt")
+        readmitted = set(open(rp, encoding="utf-8").read().split()) if os.path.exists(rp) else set()
         # fixes chosen by ear from this speaker's own recording: the pitch model must not overrule them
         heard_words = {r["word"] for r in csv.DictReader(
             open(os.path.join(a.dir, "words.tsv"), encoding="utf-8"), delimiter="\t")
@@ -528,7 +531,7 @@ def apply(a):
                 changed_here = norm_form(cur) != norm_form(orig[n].group(0))
                 mine = strip_accents(cur).lower() in manual_words or (r["id"], orig[n].group(0)) in manual
                 by_ear = strip_accents(cur).lower() in heard_words or (r["id"], orig[n].group(0)) in heard
-                if (mine and not by_ear and a.exclude_conflicts is not None and si is not None and ns == len(x["lp"])
+                if (mine and not by_ear and r["id"] not in readmitted and a.exclude_conflicts is not None and si is not None and ns == len(x["lp"])
                         and max(x["lp"]) - x["lp"][si] >= a.exclude_conflicts):
                     # your form is right but the speaker said it otherwise: keep the text, drop the sentence
                     excluded.setdefault(r["id"], []).append(f"{cur} (speaker {max(x['lp']) - x['lp'][si]:+.1f})")
