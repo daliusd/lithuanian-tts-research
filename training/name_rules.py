@@ -54,13 +54,13 @@ def rule(word):
             return put(w, s, ACUTE), "unmarried woman's surname: -áitė is stressed"
         mark = {"yt": ACUTE, "ūt": ACUTE, "ut": GRAVE}[m.group(1)]
         return put(w, s, mark), f"unmarried woman's surname: -{m.group(1)}ė is stressed"
-    m = re.search(r"(insk|ausk|avič|evič|ait)ien" + CASE_END + "$", w)
+    m = re.search(r"((?<![aeiouyąęėįųū])insk|ausk|avič|evič|ait)ien" + CASE_END + "$", w)
     if m:
         s, suf = m.start(), m.group(1)
         form = {"insk": put(w, s, GRAVE), "ausk": put(w, s, ACUTE), "avič": put(w, s, CIRC),
                 "evič": put(w, s, CIRC), "ait": put(w, s, ACUTE)}[suf]
         return form, f"married woman's surname from -{suf}-: the husband's stem stress is kept (class 1/2)"
-    m = re.search(r"(insk|ausk)(as|o|ui|ą|u|e|ai|ų|ams|us|uose|ais)$", w)
+    m = re.search(r"((?<![aeiouyąęėįųū])insk|ausk)(as|o|ui|ą|u|e|ai|ų|ams|us|uose|ais)$", w)
     if m:
         s = m.start()
         return put(w, s, GRAVE if m.group(1) == "insk" else ACUTE), f"-{m.group(1)}as is class 1: stem stress kept"
