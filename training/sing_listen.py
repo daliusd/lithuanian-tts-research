@@ -4,7 +4,7 @@
   python training/sing_listen.py page METADATA KIRTIS.json TEXTGRID_DIR VDU.json DIR
   python -m http.server --directory DIR 8000      # then open http://localhost:8000/listen.html
   python training/sing_listen.py merge DIR decisions.json
-  python training/sing_listen.py recheck DIR [--words w1 w2 ...]  # -> DIR/recheck.html, no TextGrids needed
+  python training/sing_listen.py recheck DIR [--words w1 w2 ...] [--textgrids TG]  # -> DIR/recheck.html
 
 page: DIR is the sing_review.py output folder, with the speaker's recordings in DIR/wavs/.
 listen.html lists the open rows of words.tsv and contexts.tsv (empty fix, tier 1-8), the rows with a
@@ -12,8 +12,9 @@ listen.html lists the open rows of words.tsv and contexts.tsv (empty fix, tier 1
 stress with which tool proposed it and how strongly the recording backs it (pitch model,
 training/sing_prosody.py, via DIR/audio.json). Decisions stay in the browser until exported.
 recheck: a second pass over words whose fix is in doubt: the words.tsv rows whose note says
-"stress unchecked" plus any --words. Needs no TextGrids: it plays whole sentences, the word
-highlighted. Decisions merge the same way (merge DIR decisions.json).
+"stress unchecked" plus any --words. Without --textgrids it plays whole sentences, the word
+highlighted. Pick the correct form; when the speaker says it otherwise, write "speaker wrong" in the
+note, and apply leaves those sentences out of training. Decisions merge the same way (merge DIR decisions.json).
 merge: writes exported decisions into the fix column with the note "listened", so
 sing_review.py apply treats them as your own fixes: --follow-audio never overrides them.
 """
@@ -147,16 +148,27 @@ def recheck(a):
         open(os.path.join(a.dir, "accented.reviewed.tsv"), encoding="utf-8"), delimiter="\t")}
     by_word = collections.defaultdict(list)
     wanted = set(want)
+
+    def times(uid, plain):
+        """word start/end from the TextGrid word tier, when it lines up with the sentence's words"""
+        tg = os.path.join(a.textgrids, uid + ".TextGrid") if a.textgrids else None
+        if not tg or not os.path.exists(tg):
+            return None
+        words = [w for w in sr.read_tiers(tg)[1] if w[2]]
+        return words if [w[2] for w in words] == [m.group(0).lower() for m in plain] else None
     for r in csv.DictReader(open(os.path.join(a.dir, "accented.tsv"), encoding="utf-8"), delimiter="\t"):
         plain = list(sr.WORD_RE.finditer(r["plain"]))
         acc = list(sr.WORD_RE.finditer(r["kirtis"]))
         now = list(sr.WORD_RE.finditer(reviewed.get(r["id"], "")))
+        tw = None
         for n, m in enumerate(plain):
             w = m.group(0).lower()
             if w not in wanted:
                 continue
             x = audio.get(r["id"], {}).get(str(n))
-            by_word[w].append({"id": r["id"], "at": m.start(), "len": len(m.group(0)), "s": None, "e": None,
+            tw = tw or times(r["id"], plain) or []
+            s_, e_ = (round(tw[n][0], 3), round(tw[n][1], 3)) if n < len(tw) else (None, None)
+            by_word[w].append({"id": r["id"], "at": m.start(), "len": len(m.group(0)), "s": s_, "e": e_,
                                "sentence": r["plain"], "kirtis": acc[n].group(0) if n < len(acc) else "?",
                                "vdu": None, "alts": (x or {}).get("cands", []), "lp": x["lp"] if x else None,
                                "now": now[n].group(0) if len(now) == len(plain) else None,
@@ -213,6 +225,7 @@ def main():
     r = sub.add_parser("recheck")
     r.add_argument("dir")
     r.add_argument("--words", nargs="*", help="more words.tsv words to recheck")
+    r.add_argument("--textgrids", help="the speaker's TextGrids: play the word alone, not only the sentence")
     a = ap.parse_args()
     {"page": page, "merge": merge, "recheck": recheck}[a.cmd](a)
 

@@ -451,6 +451,10 @@ def build(a):
             print(f"  {n} {label:42s} {c:6d}")
 
 
+# a note saying the form is right but the speaker said it otherwise: keep such sentences out
+SPEAKER_WRONG = re.compile(r"speaker (wrong|says it otherwise|said it otherwise)", re.I)
+
+
 def is_fix(v):
     return v and v.strip().lower() not in ("", "ok")
 
@@ -501,6 +505,13 @@ def apply(a):
         manual_words = {r["word"] for r in csv.DictReader(
             open(os.path.join(a.dir, "words.tsv"), encoding="utf-8"), delimiter="\t")
             if r["fix"].strip() and not r["note"].startswith("LLM")}
+        # fixes chosen by ear from this speaker's own recording: the pitch model must not overrule them
+        heard_words = {r["word"] for r in csv.DictReader(
+            open(os.path.join(a.dir, "words.tsv"), encoding="utf-8"), delimiter="\t")
+            if r["fix"].strip() and r["note"].startswith("listened") and not SPEAKER_WRONG.search(r["note"])}
+        heard = {(r["id"], r["kirtis"]) for r in csv.DictReader(
+            open(os.path.join(a.dir, "contexts.tsv"), encoding="utf-8"), delimiter="\t")
+            if is_fix(r["fix"]) and r["note"].startswith("listened") and not SPEAKER_WRONG.search(r["note"])}
 
     def follow_audio(r, text):
         """On disputed words, use the candidate form whose stressed syllable the recording clearly
@@ -516,7 +527,8 @@ def apply(a):
                 si, ns = stressed_index(cur)
                 changed_here = norm_form(cur) != norm_form(orig[n].group(0))
                 mine = strip_accents(cur).lower() in manual_words or (r["id"], orig[n].group(0)) in manual
-                if (mine and a.exclude_conflicts is not None and si is not None and ns == len(x["lp"])
+                by_ear = strip_accents(cur).lower() in heard_words or (r["id"], orig[n].group(0)) in heard
+                if (mine and not by_ear and a.exclude_conflicts is not None and si is not None and ns == len(x["lp"])
                         and max(x["lp"]) - x["lp"][si] >= a.exclude_conflicts):
                     # your form is right but the speaker said it otherwise: keep the text, drop the sentence
                     excluded.setdefault(r["id"], []).append(f"{cur} (speaker {max(x['lp']) - x['lp'][si]:+.1f})")
@@ -589,7 +601,9 @@ def main():
     ap.add_argument("--exclude-conflicts", type=float, metavar="LOG_ODDS",
                     help="needs build --prosody: leave out of accented.reviewed.tsv the sentences where one of "
                          "your own fixes (note not starting with 'LLM') puts the stress on a syllable the "
-                         "speaker did not stress, by at least this much (e.g. 1.5); listed in excluded.tsv")
+                         "speaker did not stress, by at least this much (e.g. 1.5); listed in excluded.tsv. "
+                         "Fixes chosen by listening (note 'listened') are trusted over the pitch model, "
+                         "unless the note says 'speaker wrong'")
     ap.add_argument("--accept-vdu", metavar="TIERS",
                     help="use VDU's form for unreviewed words.tsv rows in these tiers, e.g. 3 or 2,3 "
                          "(never for homographs, never over a fix you wrote)")

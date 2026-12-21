@@ -57,6 +57,8 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=20.0, help="drop longer clips")
     ap.add_argument("--holdout", type=int, default=50, help="sentences kept out of training")
     ap.add_argument("--limit", type=int, default=0, help="stop after N clips (for testing)")
+    ap.add_argument("--keep-holdout", help="an earlier holdout.csv: hold out the same sentences, so a run "
+                                           "that continues never trains on them (default: pick --holdout at random)")
     a = ap.parse_args()
 
     out = Path(a.out)
@@ -69,6 +71,8 @@ def main():
     if a.limit:
         rows = rows[: a.limit]
     held = {r["id"] for r in rows[: a.holdout]}
+    if a.keep_holdout:
+        held = {line.split("|")[0] for line in open(a.keep_holdout, encoding="utf-8") if line.strip()}
 
     stats = dict(clips=0, seconds=0.0, too_long=0, no_audio=0, unmarked=0, words=0)
     bad_symbols, unmarked = {}, {}
