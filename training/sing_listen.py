@@ -4,12 +4,16 @@
   python training/sing_listen.py page METADATA KIRTIS.json TEXTGRID_DIR VDU.json DIR
   python -m http.server --directory DIR 8000      # then open http://localhost:8000/listen.html
   python training/sing_listen.py merge DIR decisions.json
+  python training/sing_listen.py recheck DIR [--words w1 w2 ...]  # -> DIR/recheck.html, no TextGrids needed
 
 page: DIR is the sing_review.py output folder, with the speaker's recordings in DIR/wavs/.
 listen.html lists the open rows of words.tsv and contexts.tsv (empty fix, tier 1-8), the rows with a
 "listen" note first. For every word it plays the word alone and in its sentence, shows each candidate
 stress with which tool proposed it and how strongly the recording backs it (pitch model,
 training/sing_prosody.py, via DIR/audio.json). Decisions stay in the browser until exported.
+recheck: a second pass over words whose fix is in doubt: the words.tsv rows whose note says
+"stress unchecked" plus any --words. Needs no TextGrids: it plays whole sentences, the word
+highlighted. Decisions merge the same way (merge DIR decisions.json).
 merge: writes exported decisions into the fix column with the note "listened", so
 sing_review.py apply treats them as your own fixes: --follow-audio never overrides them.
 """
@@ -133,6 +137,70 @@ def merge(a):
     print(f"merged {n['words.tsv']} word and {n['contexts.tsv']} sentence decisions")
 
 
+def recheck(a):
+    rows = {r["word"]: r for r in csv.DictReader(open(os.path.join(a.dir, "words.tsv"), encoding="utf-8"), delimiter="\t")}
+    want = [w for w, r in rows.items() if "stress unchecked" in r["note"]]
+    want += [w.lower() for w in a.words or [] if w.lower() not in want]
+    audio_path = os.path.join(a.dir, "audio.json")
+    audio = json.load(open(audio_path, encoding="utf-8")) if os.path.exists(audio_path) else {}
+    reviewed = {r["id"]: r["accented"] for r in csv.DictReader(
+        open(os.path.join(a.dir, "accented.reviewed.tsv"), encoding="utf-8"), delimiter="\t")}
+    by_word = collections.defaultdict(list)
+    wanted = set(want)
+    for r in csv.DictReader(open(os.path.join(a.dir, "accented.tsv"), encoding="utf-8"), delimiter="\t"):
+        plain = list(sr.WORD_RE.finditer(r["plain"]))
+        acc = list(sr.WORD_RE.finditer(r["kirtis"]))
+        now = list(sr.WORD_RE.finditer(reviewed.get(r["id"], "")))
+        for n, m in enumerate(plain):
+            w = m.group(0).lower()
+            if w not in wanted:
+                continue
+            x = audio.get(r["id"], {}).get(str(n))
+            by_word[w].append({"id": r["id"], "at": m.start(), "len": len(m.group(0)), "s": None, "e": None,
+                               "sentence": r["plain"], "kirtis": acc[n].group(0) if n < len(acc) else "?",
+                               "vdu": None, "alts": (x or {}).get("cands", []), "lp": x["lp"] if x else None,
+                               "now": now[n].group(0) if len(now) == len(plain) else None,
+                               "excluded": r["id"] not in reviewed})
+    items = []
+    for w in want:
+        os_ = by_word.get(w)
+        r = rows.get(w)
+        if not os_ or not r:
+            print(f"skipped {w!r}: not in words.tsv or no sentence", file=sys.stderr)
+            continue
+        seen = collections.OrderedDict()
+        def add(form, who):
+            if form and sr.stressed_index(form)[0] is not None:
+                k = sr.norm_form(form)
+                seen.setdefault(k, {"form": form.lower(), "by": []})
+                if who not in seen[k]["by"]:
+                    seen[k]["by"].append(who)
+        for o in os_:
+            add(o["kirtis"], "kirtis")
+            add(o["now"], "in the data now")
+        if r["fix"].strip().lower() not in ("", "ok"):
+            add(r["fix"].strip(), "current fix")
+        for f in r["vdu_suggests"].split():
+            add(f, "VDU")
+        for x in r["alternatives"].split():
+            add(x.split(":")[0], "kirtis alt.")
+        for o in os_:
+            for f in o["alts"]:
+                add(f, "pitch model cand.")
+        note = r["note"] + ("; some sentences are excluded from training" if any(o["excluded"] for o in os_) else "")
+        items.append({"kind": "word", "key": w, "tier": int(r["tier"]), "reason": r["reason"] or "recheck",
+                      "count": int(r["count"] or 1), "note": note, "homograph": bool(r["homograph"]),
+                      "cands": list(seen.values()), "examples": os_[:MAX_EXAMPLES]})
+    html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sing_listen.html"), encoding="utf-8").read()
+    html = html.replace('const STORE = "sing-listen-v1";', 'const STORE = "sing-recheck-v1";')
+    html = html.replace("<title>Stress review: listen</title>", "<title>Stress review: recheck</title>")
+    data = json.dumps({"items": items}, ensure_ascii=False).replace("</", "<\\/")
+    out = os.path.join(a.dir, "recheck.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html.replace("/*DATA*/null", data))
+    print(f"wrote {out}: {len(items)} words")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -142,8 +210,11 @@ def main():
     m = sub.add_parser("merge")
     m.add_argument("dir")
     m.add_argument("decisions")
+    r = sub.add_parser("recheck")
+    r.add_argument("dir")
+    r.add_argument("--words", nargs="*", help="more words.tsv words to recheck")
     a = ap.parse_args()
-    page(a) if a.cmd == "page" else merge(a)
+    {"page": page, "merge": merge, "recheck": recheck}[a.cmd](a)
 
 
 if __name__ == "__main__":

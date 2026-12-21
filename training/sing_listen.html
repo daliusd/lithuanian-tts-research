@@ -125,7 +125,7 @@ async function play(ex, whole) {
     if (playing) try { playing.stop(); } catch (e) {}
     const src = ctx.createBufferSource();
     src.buffer = buf; src.connect(ctx.destination);
-    if (whole) src.start(0);
+    if (whole || ex.s == null) src.start(0);  // no word times (recheck without TextGrids): whole sentence
     else { const s = Math.max(0, ex.s - 0.12); src.start(0, s, Math.min(buf.duration, ex.e + 0.12) - s); }
     playing = src;
     status("");
@@ -172,7 +172,8 @@ function render() {
         el("button", { title: "Play the word (Space)", onclick: () => { exIdx = i; render(); play(ex, false); } }, "▶ word"),
         el("button", { title: "Play the sentence (S)", onclick: () => { exIdx = i; render(); play(ex, true); } }, "▶ sentence")),
       sent,
-      el("div", { class: "said" }, `kirtis wrote ${ex.kirtis}` + (ex.vdu ? ` · VDU ${ex.vdu}` : ""))));
+      el("div", { class: "said" }, `kirtis wrote ${ex.kirtis}` + (ex.vdu ? ` · VDU ${ex.vdu}` : "") +
+        (ex.now ? ` · in the data now: ${ex.now}` : "") + (ex.excluded ? " · excluded from training" : ""))));
   });
   card.append(exs);
   const cands = el("div", { class: "cands" });
