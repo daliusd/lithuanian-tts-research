@@ -43,9 +43,26 @@ python training/prepare_sing.py data/sing/sau/accented.reviewed.tsv data/sing/sa
 bash training/train.sh lt_sau data/sau <base>.ckpt 800 32   # 10-15 h -> 650-850 epochs
 ```
 
-**Licence:** NewGenLTU OpenRAIL-D. Synthesizing a natural person's voice needs that person's prior
-informed consent, and output must be disclosed as synthetic. Train for research, but don't publish
-or share a SING voice before the corpus owners confirm consent. One SING speaker is a child.
+**Licence:** NewGenLTU OpenRAIL-D v1.0 (https://sitti.vdu.lt/newgenltu-openrail-d-license/).
+Copyright: Lithuanian State Digital Solutions Agency (VSSA). Built by Vilnius University and
+UAB „Intelektika", funded by NextGenerationEU („Naujos kartos Lietuva").
+
+- **Use:** training is allowed, commercial use included (corpus documentation v1.3, §2.2), but only for
+  model training, language technology or building training datasets (licence §5.v).
+- **Voice consent (Attachment A 4b):** synthesizing a natural person's voice needs that person's
+  prior informed consent. The documentation says the speakers consented to their voices' biometric
+  data being used "for project purposes" and signed over their rights in the recordings (§2.1, §2.2,
+  §4.2). The project's purpose is a corpus for generating neural voices that third parties can build
+  products on. That points to consent, but the consent wording isn't quoted, so get written
+  confirmation from VSSA or CLARIN-LT before publishing a SING voice.
+- **Sharing a voice:** a trained model probably counts as a Derivative. Ship the licence text with it,
+  make the Attachment A restrictions a condition of your own licence, mark changed files, keep the
+  attribution, and don't suggest VSSA, VU or Intelektika endorse it (§5, §7). The model must not
+  output personal information from the corpus (Attachment A 10b).
+- **Output:** public synthetic audio must be labelled as machine-generated, and a system that talks
+  to people must say it isn't human (Attachment A 4c, 4e).
+- **Speakers:** keep them anonymous; their contracts rule out identifying or profiling them.
+  Two speakers are children (under 15): DEI and ELV. SAU is an adult (35–45).
 
 ## The steps
 

@@ -23,5 +23,13 @@ The code in this repository is MIT (see `LICENSE`). Everything below belongs to 
 - kirtis, MIT: https://github.com/Algiras/kirtis
 - Piper / piper1-gpl, GPL-3.0: https://github.com/OHF-Voice/piper1-gpl (training code is downloaded, not included)
 - LIEPA TTS corpus, CC BY 4.0: https://huggingface.co/datasets/meldynamics/liepa-tts
+- SING speech corpus (Pagrindinis garsynas, distributed via CLARIN-LT), NewGenLTU OpenRAIL-D v1.0:
+  https://sitti.vdu.lt/newgenltu-openrail-d-license/. © Lithuanian State Digital Solutions Agency;
+  built by Vilnius University and UAB „Intelektika", funded by NextGenerationEU („Naujos kartos
+  Lietuva"). Commercial use allowed; use restrictions apply (see `training/README.md`). Voices
+  trained on it are not published here.
+- Piper base checkpoint pl_PL darkman medium, used as the starting point for fine-tuning: model
+  MIT (repository label, https://huggingface.co/rhasspy/piper-voices); trained on the darkman
+  dataset, CC0, from https://github.com/OHF-Voice/voice-datasets (the authors ask to cite it).
 - svogunas/g2p-lt-lexicon, CC BY 4.0
 - laba-diena-tts (LIEPA engine port), BSD-2: https://github.com/aleksas/laba-diena-tts
