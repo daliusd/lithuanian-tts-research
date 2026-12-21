@@ -38,8 +38,8 @@ Its transcripts carry no stress marks, so they go through the stress review firs
 python training/sing_review.py apply data/sing/sau --follow-audio 3 --exclude-conflicts 1.5
 python training/prepare_sing.py data/sing/sau/accented.reviewed.tsv data/sing/sau/wavs \
     --textgrids SING/sau --out data/sau
-# SAU: 9,797 clips, 12.5 h after trimming silence; 50 sentences held out for listening
-# (data/sau/holdout.csv), 24 clips over 20 s dropped, 36 left out by --exclude-conflicts
+# SAU: 9,811 clips, 12.6 h after trimming silence; 50 sentences held out for listening
+# (data/sau/holdout.csv), 24 clips over 20 s dropped, 22 left out by --exclude-conflicts
 bash training/train.sh lt_sau data/sau <base>.ckpt 800 32   # 10-15 h -> 650-850 epochs
 ```
 
