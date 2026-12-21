@@ -74,6 +74,27 @@ python synthesis/piper_accented.py voices/lt_edvardas.onnx texts/mazasis-princas
 Monitor with TensorBoard: `tensorboard --logdir runs/`. Listen to checkpoints along the way;
 `val_mel` alone doesn't tell you whether stress and intonation sound right.
 
+## Training on an Apple Silicon Mac
+
+`bash training/setup_mac.sh` once, then the same `train.sh`: on macOS it uses the Apple GPU
+(`mps`), 8 data-loader workers and bf16 mixed precision. On an M5 Pro, SAU (12.5 h) takes about
+14 min per epoch, so 850 epochs is about 8 days of running time. That time can be split up.
+
+```bash
+# start, and also continue after a stop: the same command (it resumes from runs/lt_sau/.../last.ckpt)
+bash training/train_sau.sh
+# stop: Ctrl-C in that terminal; it shuts down cleanly within about a minute
+```
+
+- Run it in a terminal tab you keep open (or tmux). A process started in the background with
+  `nohup ... &` ignores Ctrl-C and SIGINT; stopping that one needs `pkill -9 -f piper_tts.train`,
+  which also works, losing only the epoch in progress.
+- On a Mac, `train.sh` runs itself under `caffeinate -i`, which keeps the Mac from sleeping
+  while training runs. Locking the screen and the
+  display turning off are fine. Closing a laptop's lid sleeps it (unless an external display is
+  connected), and logging out ends the run. Keep it on power.
+- Keep EPOCHS and BATCH the same on every restart: the learning rate anneals over EPOCHS.
+
 ## Experiments worth running
 
 1. **Base checkpoint.** Reginutė was warm-started from the Russian `ru_RU-irina-medium`, and
@@ -105,10 +126,12 @@ take care with voices of public figures.
 | File | Purpose |
 |---|---|
 | `setup_cloud.sh` | apt packages, piper1-gpl training install, CUDA check |
+| `setup_mac.sh` | the same for an Apple Silicon Mac (PyTorch 2.9, Apple GPU check) |
 | `prepare_liepa.py` | corpus → `wavs/` + `metadata.csv` (IPA with Lithuanian accents) |
 | `prepare_sing.py` | reviewed SING text + wavs → `wavs/` (silence trimmed) + `metadata.csv` + `holdout.csv` |
 | `sing_review.py` and friends | stress review of SING transcripts (see the docstrings) |
 | `lt_phoneme_id_map.json` | Piper's default IPA map + `ˋ` = 166 (same as Reginutė/Ingutė) |
 | `download_base.sh` | base checkpoints from `rhasspy/piper-checkpoints` |
-| `train.sh` | fine-tune command (single or multi-speaker) |
+| `train.sh` | fine-tune command (single or multi-speaker); resumes from `last.ckpt` |
+| `train_sau.sh` | `train.sh` with SAU's settings fixed: start and resume |
 | `export.sh` | ONNX export + Lithuanian config |

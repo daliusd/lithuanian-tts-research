@@ -16,5 +16,11 @@ case $BASE in
   pl-m) F="pl/pl_PL/darkman/medium/epoch=1999-step=92000.ckpt" ;;
   *)  echo "Pick a file from https://huggingface.co/datasets/rhasspy/piper-checkpoints/tree/main and set F"; exit 1 ;;
 esac
-huggingface-cli download rhasspy/piper-checkpoints "$F" --repo-type dataset --local-dir checkpoints/
+if command -v huggingface-cli >/dev/null; then
+  huggingface-cli download rhasspy/piper-checkpoints "$F" --repo-type dataset --local-dir checkpoints/
+else
+  mkdir -p "checkpoints/$(dirname "$F")"
+  curl -fL --retry 3 -C - -o "checkpoints/$F" \
+    "https://huggingface.co/datasets/rhasspy/piper-checkpoints/resolve/main/${F//=/%3D}"
+fi
 find checkpoints -name '*.ckpt'
