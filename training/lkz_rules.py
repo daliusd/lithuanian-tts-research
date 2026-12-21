@@ -12,7 +12,8 @@ entry gives several), and applies the paradigm rules that need no further analys
            ending; when the candidates differ exactly there, the row is left alone (it needs the
            case, i.e. the sentence).
 
-Only nouns (sm., sf., smob.) are handled; verbs, adjectives and the mobile classes 3 and 4 are
+Only nouns (sm., sf., smob.) are handled, and only when every LKŽ homonym of the word is that
+noun (miẽlas "chalk" (2) must not decide mieli, which is míelas "dear" (3)); verbs, adjectives and the mobile classes 3 and 4 are
 listed with their LKŽ entry for review. Without --write it only reports. With --write it fills the
 fix of undecided rows ("LKŽ: ..." note) and lists the rows where an existing fix (yours, an LLM's)
 contradicts the rule, in lkz_conflicts.tsv, without changing them.
@@ -154,7 +155,8 @@ def main():
         nouns = [x for x in entries if x[2] == "noun" and x[3] in ("1", "2")]
         heads = {sr.norm_form(x[1]) for x in nouns}
         rule_form = None
-        if nouns and len(heads) == 1 and len({x[3] for x in nouns}) == 1:
+        # every LKŽ homonym must be that noun: 1 miẽlas sm. (2) "chalk" is not 2 míelas adj. (3) "dear"
+        if nouns and len(nouns) == len(entries) and len(heads) == 1 and len({x[3] for x in nouns}) == 1:
             lem, head, pos, cls, text = nouns[0]
             if cls == "2" and (ending_stressed(head) or class2_ambiguous(strip(head).lower(), word)):
                 rule_form = None  # rankà: the stem stress differs from the headword's; or case-dependent
