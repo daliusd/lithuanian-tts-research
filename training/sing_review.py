@@ -451,8 +451,8 @@ def build(a):
             print(f"  {n} {label:42s} {c:6d}")
 
 
-# a note saying the form is right but the speaker said it otherwise: keep such sentences out
-SPEAKER_WRONG = re.compile(r"speaker (wrong|says it otherwise|said it otherwise)", re.I)
+# a note saying the form is right but the speaker said it otherwise (or may have): keep such sentences out
+SPEAKER_WRONG = re.compile(r"speaker (wrong|unsure|says it otherwise|said it otherwise)", re.I)
 
 
 def is_fix(v):
@@ -603,7 +603,7 @@ def main():
                          "your own fixes (note not starting with 'LLM') puts the stress on a syllable the "
                          "speaker did not stress, by at least this much (e.g. 1.5); listed in excluded.tsv. "
                          "Fixes chosen by listening (note 'listened') are trusted over the pitch model, "
-                         "unless the note says 'speaker wrong'")
+                         "unless the note says 'speaker wrong' or 'speaker unsure'")
     ap.add_argument("--accept-vdu", metavar="TIERS",
                     help="use VDU's form for unreviewed words.tsv rows in these tiers, e.g. 3 or 2,3 "
                          "(never for homographs, never over a fix you wrote)")
