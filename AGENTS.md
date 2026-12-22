@@ -24,7 +24,8 @@ memory: memory of accents and accent classes is often wrong (*žmõgų*, *rìmta
    - Pick only among the candidates. If the sources accept more than one candidate for the reading,
      keep kirtis's form.
    - If nothing settles it, write `"form": null`. The word keeps kirtis's form and is marked for
-     listening. Don't guess.
+     listening. Don't guess. Ask the user, who is a native speaker: their answer settles it (source
+     `native speaker (repository owner)`, quote the form).
 3. **Write the decisions** to `X.decisions.json`. For each word give `id`, `word`, `form`, `source`
    (`lkz`, `wiktionary`, or a URL), the `quote` that shows the form exactly as the source has it
    (use `...` to skip text), and a one-line `reason`.
