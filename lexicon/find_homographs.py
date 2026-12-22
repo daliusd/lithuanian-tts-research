@@ -43,9 +43,16 @@ HEAD_TAGS = {"masculine", "feminine", "singular", "plural"}
 
 
 def norm(s):
-    # Wiktionary writes a combining dot above on a stressed i (i̇̃); kirtis does not
-    s = unicodedata.normalize("NFD", s).replace("\u0307", "")
-    return unicodedata.normalize("NFC", s)
+    # Wiktionary writes a combining dot above on a stressed i (i̇̃); kirtis does not. Only that dot
+    # goes: in NFD, ė is also e + U+0307, and it must stay.
+    out, base = [], ""
+    for c in unicodedata.normalize("NFD", s):
+        if not unicodedata.combining(c):
+            base = c
+        elif c == "\u0307" and base in "iI":
+            continue
+        out.append(c)
+    return unicodedata.normalize("NFC", "".join(out))
 
 
 def plain(s):
