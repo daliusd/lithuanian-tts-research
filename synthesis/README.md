@@ -21,6 +21,30 @@ uv pip install --python .venv-kirtis "./kirtis[neural,corpus]" "torch==2.2.2" "t
 
 `lexicon/lt-stress-fixes.json` holds corrections for words kirtis gets wrong
 (see [Algiras/kirtis#4](https://github.com/Algiras/kirtis/issues/4)). Add to it whenever you hear a wrong stress.
+[`lexicon/README.md`](../lexicon/README.md) says what counts as evidence and how fixes go upstream to kirtis.
+
+### Second opinions: Liepa, VDU and dictionaries
+
+[`accent.py`](accent.py) runs kirtis and also asks LIEPA's stress engine
+([phonology_engine](https://github.com/aleksas/phonology_engine), BSD), and with `--vdu`, VDU's
+Kirčiuoklis. Each lists the possible stressed forms of a word with their grammatical readings. The
+script looks into a word only when the tools disagree, or when kirtis is unsure and lists more than
+one form. For those words it fetches the LKŽ entries and Wiktionary inflection tables and writes
+them to a review file. Someone (you, or an agent following [`AGENTS.md`](../AGENTS.md)) decides each
+word from those sources, quoting the source. The script applies a decision only if the quote shows
+the chosen form.
+
+```bash
+bash synthesis/liepa/build_phonology_engine.sh     # once; builds Liepa's engine for macOS/Linux
+.venv-kirtis/bin/python synthesis/accent.py texts/test-sentences.txt --review review.md --out /dev/null
+.venv-kirtis/bin/python synthesis/accent.py texts/test-sentences.txt \
+    --decisions texts/test-sentences.decisions.json --out texts/test-sentences.accented.txt
+```
+
+Engine disagreements flag about 5% of words, yet they hold two thirds of kirtis's errors (134 of 204
+on 1,500 SAU sentences, where kirtis is 81% right on them against 98.45% overall). Deciding from
+memory made things worse: an LLM misremembered accent classes (*rìmtas*, *Miẽlas*, *žmõgų*), while
+Wiktionary has *žmógų* and both *rim̃tas* and *rìmtas*.
 
 ## 2. Piper: Reginutė and Ingutė (best offline quality)
 

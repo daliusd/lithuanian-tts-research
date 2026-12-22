@@ -65,7 +65,8 @@ def lookup(fetch, word):
     out = []
     # ActStr('klierikas','klierikas','17147150','000','') : headword, ..., article id
     for m in re.finditer(r"ActStr\('([^']*)','([^']*)','(\d+)','(\d*)'", page):
-        head_plain, art = m.group(1), m.group(3)
+        # non-ASCII headwords come back URL-encoded (%C5%BEmogus)
+        head_plain, art = urllib.parse.unquote(m.group(1)), m.group(3)
         if head_plain.lower() != word.lower() or any(o["id"] == art for o in out):
             continue
         t = text_of(fetch.get("Straipsniui_be_spalvu.asp?id=" + art))
