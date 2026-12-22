@@ -72,7 +72,7 @@
    "word": "mes",
    "sent_a": "Mes einame į mokyklą.",
    "expected_a": [
-    "mẽs"
+    "Mẽs"
    ],
    "sent_b": "Jis tikrai mes rūkyti.",
    "expected_b": [
@@ -85,11 +85,11 @@
    "word": "jo",
    "sent_a": "Jo namas yra didelis.",
    "expected_a": [
-    "jõ"
+    "Jõ"
    ],
    "sent_b": "Jo, aš sutinku su tavimi.",
    "expected_b": [
-    "jó"
+    "Jó"
    ]
   },
   {
@@ -180,7 +180,7 @@
    ],
    "sent_b": "Seniai sėdėjo ant suolo ir kalbėjosi.",
    "expected_b": [
-    "sẽniai"
+    "Sẽniai"
    ]
   },
   {
@@ -215,7 +215,7 @@
    "word": "tokia",
    "sent_a": "Tokia buvo jo valia.",
    "expected_a": [
-    "tokià"
+    "Tokià"
    ],
    "sent_b": "Su tokia mašina toli nenuvažiuosi.",
    "expected_b": [
@@ -254,7 +254,7 @@
    "word": "dauguma",
    "sent_a": "Dauguma žmonių sutiko.",
    "expected_a": [
-    "daugumà"
+    "Daugumà"
    ],
    "sent_b": "Sprendimas priimtas balsų dauguma.",
    "expected_b": [
@@ -267,7 +267,7 @@
    "word": "kitas",
    "sent_a": "Kitas autobusas atvyks po valandos.",
    "expected_a": [
-    "kìtas"
+    "Kìtas"
    ],
    "sent_b": "Ji nupirko kitas knygas.",
    "expected_b": [
@@ -280,7 +280,7 @@
    "word": "visas",
    "sent_a": "Visas miestas miegojo.",
    "expected_a": [
-    "vìsas"
+    "Vìsas"
    ],
    "sent_b": "Jis perskaitė visas knygas.",
    "expected_b": [
@@ -332,7 +332,7 @@
    "word": "ligos",
    "sent_a": "Ligos simptomai buvo lengvi.",
    "expected_a": [
-    "ligõs"
+    "Ligõs"
    ],
    "sent_b": "Įvairios ligos plinta greitai.",
    "expected_b": [
@@ -358,11 +358,11 @@
    "word": "kokios",
    "sent_a": "Kokios spalvos tavo automobilis?",
    "expected_a": [
-    "kokiõs"
+    "Kokiõs"
    ],
    "sent_b": "Kokios gražios gėlės!",
    "expected_b": [
-    "kókios"
+    "Kókios"
    ]
   },
   {
@@ -371,7 +371,7 @@
    "word": "valdžios",
    "sent_a": "Valdžios sprendimas nustebino visus.",
    "expected_a": [
-    "valdžiõs"
+    "Valdžiõs"
    ],
    "sent_b": "Abi valdžios nesutarė.",
    "expected_b": [
@@ -397,7 +397,7 @@
    "word": "tautos",
    "sent_a": "Tautos istorija yra ilga.",
    "expected_a": [
-    "tautõs"
+    "Tautõs"
    ],
    "sent_b": "Visos Europos tautos susirinko.",
    "expected_b": [
