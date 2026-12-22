@@ -99,8 +99,8 @@ Findings (2026-12-22, kirtis 31bb35a):
 - On the minimal pairs kirtis gets 55/62. Paradigm homographs whose forms it knows (person,
   case, nom./instr., gen./nom. pl., pronoun/verb) are nearly always right. The failures are the
   missing forms above, plus *vienõs* in *iš vienos pusės*, *sẽniai* "old men" and *val̃džios* nom. pl.
-- Two of kirtis's own `HOMOGRAPH_PARADIGMS` forms are wrong: *gal̃vos* nom. pl. should be *gálvos*
+- Two of kirtis's own `HOMOGRAPH_PARADIGMS` forms were wrong: *gal̃vos* nom. pl. should be *gálvos*
   (LKŽ *galvà* (3), "Gálvai šalta"; Wiktionary nom. pl. *gálvos*), and *vaĩšių* should be *váišių*
-  (LKŽ *váišės* (1) DŽ; *vaĩšės* (2) is dialectal; Wiktionary *váišių*). *vaišių* is in
-  `lt-stress-fixes.json`. *galvos* cannot be, because of *galvõs*.
+  (LKŽ *váišės* (1) DŽ; *vaĩšės* (2) is dialectal; Wiktionary *váišių*). Fixed upstream in
+  kirtis#6 (bdf33bd), so *vaišių* was taken out of `lt-stress-fixes.json`.
 - Wiktionary misses some: *sū́ris* / *sū̃ris* is not found because only one of them has a table.
