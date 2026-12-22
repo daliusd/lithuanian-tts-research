@@ -21,6 +21,8 @@ The code in this repository is MIT (see `LICENSE`). Everything below belongs to 
 
 ## Tools and data used
 - kirtis, MIT: https://github.com/Algiras/kirtis
+- English Wiktionary, CC BY-SA 4.0, via kaikki.org's extract (https://kaikki.org/dictionary/Lithuanian/):
+  `lexicon/homographs.tsv` is derived from its inflection tables and is CC BY-SA 4.0.
 - Piper / piper1-gpl, GPL-3.0: https://github.com/OHF-Voice/piper1-gpl (training code is downloaded, not included)
 - LIEPA TTS corpus, CC BY 4.0: https://huggingface.co/datasets/meldynamics/liepa-tts
 - SING speech corpus (Pagrindinis garsynas, distributed via CLARIN-LT), NewGenLTU OpenRAIL-D v1.0:

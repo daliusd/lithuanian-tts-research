@@ -65,3 +65,39 @@ requests from the fork [daliusd/kirtis](https://github.com/daliusd/kirtis). Issu
 kirtis is unsure between readings, with the LKŽ and Wiktionary evidence. Words decided against
 kirtis's form (see AGENTS.md) are candidates for this file and for upstream. `--eval` also lists the
 words where kirtis differs from text that was checked by ear.
+
+## Homographs
+
+A homograph is one spelling with different stress for different readings: *kalbà* "language" /
+*kal̃ba* "speaks", *galvõs* gen. sg. / *gálvos* nom. pl., *kelių̃* "roads" / *kẽlių* "knees". None
+of them can go into `lt-stress-fixes.json`, which has no context.
+
+- `find_homographs.py` reads kaikki.org's extract of the English Wiktionary
+  ([Lithuanian JSONL](https://kaikki.org/dictionary/Lithuanian/kaikki.org-dictionary-Lithuanian.jsonl)),
+  takes every stressed cell of every inflection table, and lists the spellings where two stress
+  forms each have a reading the other lacks. Output: `homographs.tsv` (CC BY-SA, from Wiktionary).
+  Columns: corpus count (for ranking only), type (`paradigm` one lemma, `pos` different parts of
+  speech, `lexical` same part of speech), `tone_only`, `vocative_only`, the forms with their cells,
+  and what kirtis's lexicon knows (`kirtis_knows`), lacks (`kirtis_missing`) and hand-curates
+  (`kirtis_curated`).
+- `homograph_pairs.json` has minimal pairs in kirtis's benchmark format. The sentences are ours,
+  and every expected form is a Wiktionary cell (the tester checks this). Run
+  `.venv-kirtis/bin/python lexicon/test_homograph_pairs.py`.
+
+The table is a list of candidates, not evidence. Wiktionary tables have errors (e.g. *giŕdi*,
+*petraũskas*), so confirm a form in LKŽ before acting on it.
+
+Findings (2026-12-22, kirtis 31bb35a):
+
+- 4,899 spellings, 3,627 of them not vocative-only. In 1,601 of those kirtis's lexicon lacks
+  one of the forms, so it can never output that reading. 82 of these have corpus count ≥ 20,
+  e.g. the whole *kelis* "knee" paradigm (*kẽlių, kẽliais, kẽlyje, kẽliai, kẽliuose*),
+  *mès* (fut. of *mesti*), *jó* "yes", *riñka* "collects", *tỹla*, *mir̃šta*, *pẽčiais*.
+- On the minimal pairs kirtis gets 55/62. Paradigm homographs whose forms it knows (person,
+  case, nom./instr., gen./nom. pl., pronoun/verb) are nearly always right. The failures are the
+  missing forms above, plus *vienõs* in *iš vienos pusės*, *sẽniai* "old men" and *val̃džios* nom. pl.
+- Two of kirtis's own `HOMOGRAPH_PARADIGMS` forms are wrong: *gal̃vos* nom. pl. should be *gálvos*
+  (LKŽ *galvà* (3), "Gálvai šalta"; Wiktionary nom. pl. *gálvos*), and *vaĩšių* should be *váišių*
+  (LKŽ *váišės* (1) DŽ; *vaĩšės* (2) is dialectal; Wiktionary *váišių*). *vaišių* is in
+  `lt-stress-fixes.json`. *galvos* cannot be, because of *galvõs*.
+- Wiktionary misses some: *sū́ris* / *sū̃ris* is not found because only one of them has a table.
