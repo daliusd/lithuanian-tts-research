@@ -1,20 +1,74 @@
 [
-  {"id": "0#10", "word": "palyti", "form": "palýti", "source": "https://zodis.eu/reiksme/palyti",
-   "quote": "palýti 1. intr. iškristi lietui", "reason": "po pietų gali palyti: 'rain a little', pa- + lýti; LKŽ pãlyti is a different verb (heat, beat)"},
-  {"id": "3#7", "word": "vaistinė", "form": "váistinė", "source": "wiktionary",
-   "quote": "Declension of váistinė ( declension II , AP 1 ) singular plural nominative váistinė", "reason": "nominative singular; DŽ and Wiktionary give váistinė (1)"},
-  {"id": "6#1", "word": "šventų", "form": "šventų̃", "source": "wiktionary",
-   "quote": "genitive šveñto šventų̃", "reason": "Linksmų šventų Kalėdų: genitive plural of šveñtas (4)"},
-  {"id": "7#3", "word": "namo", "form": "namõ", "source": "lkz",
-   "quote": "namõ adv. 1. R 92, J į namus", "reason": "grįžo namo: adverb 'home'"},
-  {"id": "8#0", "word": "Kasa", "form": "Kasà", "source": "lkz",
-   "quote": "2 kasà sf. (4) 1. M, DŽ dėžė, spinta pinigams saugoti", "reason": "Kasa šiandien nedirba: ticket office, noun nominative singular"},
-  {"id": "9#3", "word": "kasą", "form": "kãsą", "source": "wiktionary",
-   "quote": "accusative kãsą", "reason": "supynė ilgą kasą: braid, accusative singular of kasà (4)"},
-  {"id": "15#3", "word": "kelias", "form": "keliàs", "source": "lkz",
-   "quote": "Keliàs dienas dirbai? DŽ.", "reason": "kelias sekundes: pronoun keli, feminine accusative plural"},
-  {"id": "17#5", "word": "užimti", "form": null, "source": "https://en.wiktionary.org/wiki/užimtas",
-   "quote": "Syllabification: ù‧žim‧tas", "reason": "operatoriai užimti: participle užimtas, nominative plural masculine; no source shows the plural (Wiktionary gives only ùžimtas, which is neither candidate): listen"},
-  {"id": "23#4", "word": "žmogų", "form": "žmógų", "source": "wiktionary",
-   "quote": "accusative žmógų", "reason": "apie žmogų: accusative singular of žmogùs; the table gives žmógų"}
+ {
+  "id": "0#10",
+  "word": "palyti",
+  "form": "palýti",
+  "source": "https://zodis.eu/reiksme/palyti",
+  "quote": "palýti 1. intr. iškristi lietui",
+  "reason": "po pietų gali palyti: 'rain a little', pa- + lýti; LKŽ pãlyti is a different verb (heat, beat)"
+ },
+ {
+  "id": "3#7",
+  "word": "vaistinė",
+  "form": "váistinė",
+  "source": "wiktionary",
+  "quote": "Declension of váistinė ( declension II , AP 1 ) singular plural nominative váistinė",
+  "reason": "nominative singular; DŽ and Wiktionary give váistinė (1)"
+ },
+ {
+  "id": "6#1",
+  "word": "šventų",
+  "form": "šventų̃",
+  "source": "wiktionary",
+  "quote": "genitive šveñto šventų̃",
+  "reason": "Linksmų šventų Kalėdų: genitive plural of šveñtas (4)"
+ },
+ {
+  "id": "7#3",
+  "word": "namo",
+  "form": "namõ",
+  "source": "lkz",
+  "quote": "namõ adv. 1. R 92, J į namus",
+  "reason": "grįžo namo: adverb 'home'"
+ },
+ {
+  "id": "8#0",
+  "word": "Kasa",
+  "form": "Kasà",
+  "source": "lkz",
+  "quote": "2 kasà sf. (4) 1. M, DŽ dėžė, spinta pinigams saugoti",
+  "reason": "Kasa šiandien nedirba: ticket office, noun nominative singular"
+ },
+ {
+  "id": "9#3",
+  "word": "kasą",
+  "form": "kãsą",
+  "source": "wiktionary",
+  "quote": "accusative kãsą",
+  "reason": "supynė ilgą kasą: braid, accusative singular of kasà (4)"
+ },
+ {
+  "id": "15#3",
+  "word": "kelias",
+  "form": "keliàs",
+  "source": "lkz",
+  "quote": "Keliàs dienas dirbai? DŽ.",
+  "reason": "kelias sekundes: pronoun keli, feminine accusative plural"
+ },
+ {
+  "id": "17#5",
+  "word": "užimti",
+  "form": "užimtì",
+  "source": "native speaker (repository owner)",
+  "quote": "užimtì",
+  "reason": "operatoriai užimti: past passive participle ùžimtas, masculine nominative plural, ending-stressed as in AP 3 (jaunì); confirmed by a native speaker"
+ },
+ {
+  "id": "23#4",
+  "word": "žmogų",
+  "form": "žmógų",
+  "source": "wiktionary",
+  "quote": "accusative žmógų",
+  "reason": "apie žmogų: accusative singular of žmogùs; the table gives žmógų"
+ }
 ]
