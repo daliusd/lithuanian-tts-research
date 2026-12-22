@@ -1,18 +1,66 @@
 [
-  {"id": "6#3", "word": "sena", "form": "senà", "source": "wiktionary",
-   "quote": "nominative sẽnas senì senà sẽnos", "reason": "sena bažnyčia: feminine nominative singular of sẽnas (4); sẽna is the neuter"},
-  {"id": "8#5", "word": "pilnatis", "form": "pìlnatis", "source": "wiktionary",
-   "quote": "nominative pìlnatis pìlnatys", "reason": "nominative singular 'full moon'; Wiktionary AP 1 (LKŽ also allows pilnatìs (3a), so kirtis's form stays)"},
-  {"id": "13#3", "word": "braškių", "form": "brãškių", "source": "wiktionary",
-   "quote": "genitive brãškės brãškių", "reason": "kilogramas braškių: genitive plural of brãškė (2)"},
-  {"id": "21#1", "word": "obelis", "form": "obelìs", "source": "wiktionary",
-   "quote": "nominative obelìs", "reason": "Senoji obelis: nominative singular, AP 3 (LKŽ obeli̇̀s (3a))"},
-  {"id": "21#8", "word": "jaunos", "form": "jáunos", "source": "wiktionary",
-   "quote": "nominative jáunas jaunì jaunà jáunos", "reason": "visos jaunos: feminine nominative plural of jáunas (3); jaunõs is the genitive singular"},
-  {"id": "26#5", "word": "šalta", "form": "šálta", "source": "wiktionary",
-   "quote": "neuter šálta", "reason": "kambaryje šalta: neuter predicative; šaltà is the feminine nominative singular"},
-  {"id": "34#2", "word": "skrybėlę", "form": "skrýbėlę", "source": "wiktionary",
-   "quote": "accusative skrýbėlę skrýbėles", "reason": "nupūtė skrybėlę: accusative singular of skrybėlė̃ (AP 3, LKŽ 3a)"},
-  {"id": "36#6", "word": "padengtos", "form": null, "source": "https://zodis.eu/reiksme/padengti",
-   "quote": "padeñgti, -ia (pàdengia), pàdengė", "reason": "viršūnės padengtos: past passive participle, feminine nominative plural; no source shows that form: listen"}
+ {
+  "id": "6#3",
+  "word": "sena",
+  "form": "senà",
+  "source": "wiktionary",
+  "quote": "nominative sẽnas senì senà sẽnos",
+  "reason": "sena bažnyčia: feminine nominative singular of sẽnas (4); sẽna is the neuter"
+ },
+ {
+  "id": "8#5",
+  "word": "pilnatis",
+  "form": "pìlnatis",
+  "source": "wiktionary",
+  "quote": "nominative pìlnatis pìlnatys",
+  "reason": "nominative singular 'full moon'; Wiktionary AP 1 (LKŽ also allows pilnatìs (3a), so kirtis's form stays)"
+ },
+ {
+  "id": "13#3",
+  "word": "braškių",
+  "form": "brãškių",
+  "source": "wiktionary",
+  "quote": "genitive brãškės brãškių",
+  "reason": "kilogramas braškių: genitive plural of brãškė (2)"
+ },
+ {
+  "id": "21#1",
+  "word": "obelis",
+  "form": "obelìs",
+  "source": "wiktionary",
+  "quote": "nominative obelìs",
+  "reason": "Senoji obelis: nominative singular, AP 3 (LKŽ obeli̇̀s (3a))"
+ },
+ {
+  "id": "21#8",
+  "word": "jaunos",
+  "form": "jáunos",
+  "source": "wiktionary",
+  "quote": "nominative jáunas jaunì jaunà jáunos",
+  "reason": "visos jaunos: feminine nominative plural of jáunas (3); jaunõs is the genitive singular"
+ },
+ {
+  "id": "26#5",
+  "word": "šalta",
+  "form": "šálta",
+  "source": "wiktionary",
+  "quote": "neuter šálta",
+  "reason": "kambaryje šalta: neuter predicative; šaltà is the feminine nominative singular"
+ },
+ {
+  "id": "34#2",
+  "word": "skrybėlę",
+  "form": "skrýbėlę",
+  "source": "wiktionary",
+  "quote": "accusative skrýbėlę skrýbėles",
+  "reason": "nupūtė skrybėlę: accusative singular of skrybėlė̃ (AP 3, LKŽ 3a)"
+ },
+ {
+  "id": "36#6",
+  "word": "padengtos",
+  "form": "pàdengtos",
+  "source": "native speaker (repository owner)",
+  "quote": "pàdengtos",
+  "reason": "viršūnės padengtos: past passive participle, feminine nominative plural; confirmed by a native speaker"
+ }
 ]
