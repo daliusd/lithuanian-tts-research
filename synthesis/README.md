@@ -59,6 +59,11 @@ uv venv .venv-piper && uv pip install --python .venv-piper "piper-tts>=1.9" pyar
 Marked words override the voice's stress dictionary. `--lexicon fixes.tsv` (`plain<TAB>accented`) applies
 fixes everywhere, `--show` prints the phonemes, and `--deterministic` removes sampling noise for A/B tests.
 
+It speaks with less duration noise and a little slower than Piper's defaults: `--noise-w 0.5
+--length-scale 1.1` instead of 0.8 and 1.0. At Piper's settings the SAU voice often clipped
+unstressed sentence-final endings (*válgydavo kū̃čią.*); the new values were chosen by ear. Pass
+`--noise-w 0.8 --length-scale 1` for Piper's own behaviour, as in the article's samples.
+
 ## 3. Microsoft Ona / Leonas (edge-tts)
 
 ```bash

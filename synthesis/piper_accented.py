@@ -10,7 +10,7 @@ unmarked words keep the dictionary's choice. An optional TSV lexicon
 (plain<TAB>accented) applies a fix everywhere, e.g. "namo<TAB>namõ".
 
 usage: piper_accented.py MODEL.onnx TEXT.txt OUT.wav [--lexicon fixes.tsv]
-                         [--deterministic] [--show]
+                         [--deterministic] [--noise-w X] [--length-scale X] [--show]
 """
 import argparse
 import re
@@ -147,13 +147,20 @@ def main():
     ap.add_argument("--lexicon"); ap.add_argument("--show", action="store_true")
     ap.add_argument("--deterministic", action="store_true",
                     help="no sampling noise, so A/B runs differ only by the stress")
+    # 0.5 / 1.1 chosen by ear on lt_sau e179: at Piper's 0.8 / 1.0, sentence-final
+    # unstressed endings (válgydavo kū̃čią.) often came out clipped
+    ap.add_argument("--noise-w", type=float, default=0.5,
+                    help="duration noise (default 0.5, Piper's is 0.8); lower gives steadier sound lengths")
+    ap.add_argument("--length-scale", type=float, default=1.1,
+                    help="speaking pace (default 1.1, Piper's is 1.0); above 1 is slower")
     a = ap.parse_args()
     voice = PiperVoice.load(a.model)
     voice._lithuanian_phonemizer = AccentAwarePhonemizer(
         espeak_data_dir=voice.espeak_data_dir, lexicon=load_lexicon(a.lexicon), show=a.show)
     cfg = SynthesisConfig(normalize_audio=False,
                           noise_scale=0.0 if a.deterministic else 0.667,
-                          noise_w_scale=0.0 if a.deterministic else 0.8)
+                          noise_w_scale=0.0 if a.deterministic else a.noise_w,
+                          length_scale=a.length_scale)
     text = unicodedata.normalize("NFC", open(a.text, encoding="utf-8").read())
     with wave.open(a.out, "wb") as w:
         voice.synthesize_wav(text, w, syn_config=cfg)
