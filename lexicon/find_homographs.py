@@ -95,6 +95,26 @@ def stress_nucleus(s):
     return i
 
 
+LONG = set("ąęėįyoųū")
+
+
+def fix_future(form, lemma, pos):
+    """The extract still has naudós, važiúos, gáus for the 3rd person future. An acute on the last
+    syllable becomes a circumflex there (naudõs, važiuõs, gaũs), as Wiktionary's own pages now show.
+    In a diphthong the circumflex goes on the second letter."""
+    if pos != "verb" or not lemma.endswith("ti") or plain(form) != lemma[:-2] + "s":
+        return form
+    pos_mark = syllable_of_mark(form)
+    if not pos_mark or pos_mark[1] != "\u0301":
+        return form
+    p, i = plain(form), pos_mark[0]
+    # last letter of the stressed nucleus (the extract also has kaúks, already marked on the second)
+    end = i + 1 if p[i] not in LONG and p[i + 1] in "eoiulmnr" else i
+    if any(c in VOWELS for c in p[end + 1:]):
+        return form  # not the last syllable
+    return norm(p[:end + 1] + "\u0303" + p[end + 1:])
+
+
 def readings(path):
     """Yield (stressed form, lemma, pos, tags, gloss)."""
     for line in open(path, encoding="utf-8"):
@@ -109,7 +129,7 @@ def readings(path):
             # a "form of" page: its forms belong to the lemma's own table, which we read there
             continue
         for f in e.get("forms") or []:
-            form = norm(f.get("form", ""))
+            form = fix_future(norm(f.get("form", "")), lemma, e.get("pos", ""))
             raw = set(f.get("tags") or [])
             if not form or " " in form or not stressed(form) or raw & SKIP_TAGS:
                 continue

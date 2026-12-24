@@ -85,16 +85,17 @@ of them can go into `lt-stress-fixes.json`, which has no context.
   `.venv-kirtis/bin/python lexicon/test_homograph_pairs.py`.
 
 The table is a list of candidates, not evidence. Wiktionary tables have errors (e.g. *giŕdi*,
-*petraũskas*), and verb cells whose tags kaikki could not parse are marked only by the form
+*petraũskas*), its extract still has the old acute in 3rd person futures (*naudós* for *naudõs*,
+corrected by `fix_future` in `find_homographs.py`), and verb cells whose tags kaikki could not parse are marked only by the form
 (`cell=`), so confirm a form in LKŽ, or by its position in the Wiktionary table, before acting
 on it.
 
-Findings (2026-12-22, kirtis 31bb35a):
+Findings (2026-12-22, kirtis 31bb35a; table counts updated 2026-12-25):
 
-- 4,147 spellings, 2,582 of them not vocative-only. In 366 of those kirtis's lexicon lacks
-  one of the forms, so it can never output that reading. 70 of these have corpus count ≥ 20,
+- 4,146 spellings, 2,581 of them not vocative-only. In 364 of those kirtis's lexicon lacks
+  one of the forms, so it can never output that reading. 68 of these have corpus count ≥ 20,
   e.g. the whole *kelis* "knee" paradigm (*kẽlių, kẽliais, kẽlyje, kẽliai, kẽliuose*),
-  *mès* (fut. of *mesti*), *jó* "yes", *tỹla* (pres. of *tilti*), *sáugos* and *naudós* (fut.),
+  *mès* (fut. of *mesti*), *jó* "yes", *tỹla* (pres. of *tilti*), *sáugos* (fut.) and *náudos* (nom. pl.),
   *pẽčiais*.
 - On the minimal pairs kirtis gets 55/62. Paradigm homographs whose forms it knows (person,
   case, nom./instr., gen./nom. pl., pronoun/verb) are nearly always right. The failures are the

@@ -42,7 +42,7 @@ mama	253	paradigm		yes	mamà [mama/noun:fem, mama/noun:ins.sin, mama/noun:nom.si
 veikla	252	paradigm		yes	veiklà [veikla/noun:fem, veikla/noun:ins.sin, veikla/noun:nom.sin] ; veĩkla [veikla/noun:sin.voc]	veiklà:252	veĩkla		veikla: activity
 dienos	247	paradigm			dienõs [diena/noun:gen.sin] ; diẽnos [diena/noun:nom.plu, diena/noun:plu.voc]	dienõs:195, diẽnos:52		dienõs, diẽnos	diena: day, daytime (period of sunlight); day (a measurement of time equal to twenty-fo
 tvarka	242	paradigm		yes	tvarkà [tvarka/noun:fem, tvarka/noun:ins.sin, tvarka/noun:nom.sin] ; tvar̃ka [tvarka/noun:sin.voc]	tvarkà:242	tvar̃ka		tvarka: order, orderliness; method
-galvos	238	pos			galvós [galvoti/verb:cel, galvoti/verb:cel.plu.thi] ; galvõs [galva/noun:gen.sin] ; gálvos [galva/noun:nom.plu, galva/noun:plu.voc]	galvõs:226, gálvos:12	galvós	galvõs, gal̃vos	galva: head (top part of the body); mind (intelligence, memory) | galvoti: to think about
+galvos	238	paradigm			galvõs [galva/noun:gen.sin, galvoti/verb:cel, galvoti/verb:cel.plu.thi] ; gálvos [galva/noun:nom.plu, galva/noun:plu.voc]	galvõs:226, gálvos:12		galvõs, gálvos	galva: head (top part of the body); mind (intelligence, memory) | galvoti: to think about
 namo	229	pos			namõ [namo/adv:-] ; nãmo [namas/noun:gen.sin]	namõ:159, nãmo:70		nãmo, namõ	namas: house (residential dwelling); home (the place where one lives); family estate, h | namo: home, homewards
 kelių	228	lexical			kelių̃ [kelias/noun:gen.plu] ; kẽlių [kelis/noun:gen.plu]	kelių̃:228	kẽlių		kelias: road; way | kelis: knee
 ranka	225	paradigm		yes	rankà [ranka/noun:fem, ranka/noun:ins.sin, ranka/noun:nom.sin] ; rañka [ranka/noun:sin.voc]	rankà:225	rañka		ranka: hand; arm
@@ -165,7 +165,7 @@ tvarkos	70	paradigm			tvarkõs [tvarka/noun:gen.sin] ; tvar̃kos [tvarka/noun:no
 jonas	67	pos	yes		jònas [jonas/noun:mas, jonas/noun:nom.sin] ; jõnas [Jonas/name:mas, Jonas/name:nom.sin]	jõnas:67	jònas		Jonas: a male surname | jonas: ion
 keistas	67	paradigm			keistàs [keistas/adj:acc.fem.plu] ; keĩstas [keistas/adj:mas, keistas/adj:mas.nom.sin, keistas/adj:mas.sin.voc, keisti/verb:par.pas.pas]	keĩstas:64, keistàs:3			keistas: strange, odd, peculiar | keisti: to change; to change
 tiesos	67	paradigm			tiesõs [tiesa/noun:gen.sin] ; tiẽsos [tiesa/noun:nom.plu, tiesa/noun:plu.voc]	tiesõs:59, tiẽsos:8			tiesa: truth, true; right (permission ensured by law, etc.)
-laimės	67	pos			laimė́s [laimėti/verb:cel, laimėti/verb:cel.plu.thi] ; láimės [laimė/noun:gen.sin, laimė/noun:nom.plu, laimė/noun:plu.voc]	láimės:63, laimė̃s:4	laimė́s		laimė: happiness; success; good fortune | laimėti: to win, gain; to win, triumph
+laimės	67	pos			laimė̃s [laimėti/verb:cel, laimėti/verb:cel.plu.thi] ; láimės [laimė/noun:gen.sin, laimė/noun:nom.plu, laimė/noun:plu.voc]	láimės:63, laimė̃s:4			laimė: happiness; success; good fortune | laimėti: to win, gain; to win, triumph
 visam	66	lexical	yes		visam̃ [visam/pron:-] ; visám [visas/pron:dat.mas.sin]	visám:66	visam̃		visam: alternative form of visamè: locative masculine singular of visas | visas: everyone, all of them
 spalva	66	paradigm		yes	spalvà [spalva/noun:fem, spalva/noun:ins.sin, spalva/noun:nom.sin] ; spal̃va [spalva/noun:sin.voc]	spalvà:66	spal̃va		spalva: colour, color
 kiekvienos	66	paradigm			kiekvienõs [kiekvienas/pron:fem.gen.sin] ; kiekvíenos [kiekvienas/pron:fem.nom.plu]	kiekvienõs:62, kiekvíenos:4			kiekvienas: each, every
@@ -211,11 +211,11 @@ saugos	53	pos			saugõs [sauga/noun:gen.sin] ; sáugos [saugoti/verb:cel, saugot
 pirmosios	52	paradigm			pirmõsios [pirmas/adj:fem.gen.sin] ; pìrmosios [pirmas/adj:fem.nom.plu, pirmas/adj:fem.plu.voc]	pirmõsios:27, pìrmosios:25			pirmas: first; primary
 guli	52	paradigm			gulì [gulti/verb:cel.sec, gulėti/verb:cel.sec] ; gùli [gulėti/verb:cel, gulėti/verb:cel.plu.thi, gulėti/verb:pre.thi]	gùli:47, gulì:5			gulti: lie, lie down (assume a lying position to rest); fall ill, sick | gulėti: to lie (to be in a lying position); to stay overnight
 girdi	52	paradigm			girdì [girdėti/verb:cel.sec] ; gir̃di [girdėti/verb:pre.thi] ; giŕdi [girdėti/verb:cel, girdėti/verb:cel.plu.thi]	girdì:32, gir̃di:20	giŕdi		girdėti: to hear
-naudos	51	pos			naudós [naudoti/verb:cel, naudoti/verb:cel.plu.thi] ; naudõs [nauda/noun:gen.sin] ; náudos [nauda/noun:nom.plu, nauda/noun:plu.voc]	naudõs:51	naudós, náudos		nauda: use; benefit, good | naudoti: to use, utilize
+naudos	51	paradigm			naudõs [nauda/noun:gen.sin, naudoti/verb:cel, naudoti/verb:cel.plu.thi] ; náudos [nauda/noun:nom.plu, nauda/noun:plu.voc]	naudõs:51	náudos		nauda: use; benefit, good | naudoti: to use, utilize
 bylos	51	paradigm			bylõs [byla/noun:gen.sin] ; bỹlos [byla/noun:nom.plu, byla/noun:plu.voc]	bylõs:43, bỹlos:8			byla: lawsuit, case; file (collection of papers)
 bendros	51	paradigm			bendrõs [bendras/adj:fem.gen.sin] ; beñdros [bendras/adj:fem.nom.plu, bendras/adj:fem.plu.voc]	bendrõs:32, beñdros:19			bendras: common; general; common, shared
 rajone	51	paradigm		yes	rajonè [rajonas/noun:loc.sin] ; rajòne [rajonas/noun:sin.voc]	rajonè:51	rajòne		rajonas: district, raion
-dalys	51	pos			dalýs [dalyti/verb:cel, dalyti/verb:cel.plu.thi] ; dãlys [dalis/noun:nom.plu, dalis/noun:plu.voc]	dãlys:51	dalýs		dalis: part | dalyti: to divide, distribute
+dalys	51	pos			dalỹs [dalyti/verb:cel, dalyti/verb:cel.plu.thi] ; dãlys [dalis/noun:nom.plu, dalis/noun:plu.voc]	dãlys:51	dalỹs		dalis: part | dalyti: to divide, distribute
 kaltas	51	pos			kaltàs [kaltas/adj:acc.fem.plu] ; kal̃tas [kaltas/adj:mas, kaltas/adj:mas.nom.sin, kaltas/adj:mas.sin.voc] ; káltas [kaltas/noun:mas, kaltas/noun:nom.sin]	kal̃tas:44, káltas:7	kaltàs		kaltas: guilty, culpable | kaltas: chisel, gouge, cutter; mortise chisel, bit
 sveikata	50	paradigm		yes	sveikatà [sveikata/noun:fem, sveikata/noun:ins.sin, sveikata/noun:nom.sin] ; sveikãta [sveikata/noun:sin.voc]	sveikatà:50	sveikãta		sveikata: health
 auka	50	paradigm		yes	aukà [auka/noun:fem, auka/noun:ins.sin, auka/noun:nom.sin] ; aũka [auka/noun:sin.voc]	aukà:50	aũka		auka: sacrifice; offering
@@ -3138,7 +3138,6 @@ mudriosios	2	paradigm			mudriõsios [mudrus/adj:fem.gen.sin] ; mùdriosios [mudr
 mudresniosios	2	paradigm			mudresniõsios [mudrus/adj:com.fem.gen.sin] ; mudrèsniosios [mudrus/adj:com.fem.nom.plu]	mudrèsniosios:1, mudresniõsios:1			mudrus: nimble, agile, swift, quick; alert, vigilant
 luste	2	paradigm		yes	lustè [lustas/noun:loc.sin] ; lùste [lustas/noun:sin.voc]	lustè:1, lùste:1			lustas: alternative form of liùstas
 vakariene	2	paradigm		yes	vakarienè [vakarienė/noun:ins.sin] ; vakariẽne [vakarienė/noun:sin.voc]	vakarienè:1, vakariẽne:1			vakarienė: dinner (evening meal)
-budės	2	pos	yes		budė́s [budėti/verb:cel, budėti/verb:cel.plu.thi] ; budė̃s [budė/noun:gen.sin]	budė̃s:1, budė́s:1			budė: fungus, mushroom | budėti: to be awake; to keep watch
 abelesnės	2	paradigm			abelesnė̃s [abelnas/adj:com.fem.gen.sin] ; abelèsnės [abelnas/adj:com.fem.nom.plu]	abelèsnės:1, abelesnė̃s:1			abelnas: public, general, common; comprehensive, complete
 abelesniosios	2	paradigm			abelesniõsios [abelnas/adj:com.fem.gen.sin] ; abelèsniosios [abelnas/adj:com.fem.nom.plu]	abelèsniosios:1, abelesniõsios:1			abelnas: public, general, common; comprehensive, complete
 abyda	2	paradigm		yes	abydà [abyda/noun:fem, abyda/noun:ins.sin, abyda/noun:nom.sin] ; abỹda [abyda/noun:sin.voc]	abydà:1, abỹda:1			abyda: harm, injustice; shame
