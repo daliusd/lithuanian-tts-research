@@ -10,8 +10,8 @@ kirtis marks every word. For each word, up to three engines say which stressed f
   VDU      Kirčiuoklis at kalbu.vdu.lt, only with --vdu: the dictionary's variants and morphology
 
 A word is looked into only when there is more than one candidate and either kirtis is not sure
-(probability below --threshold) or the engines' first choices disagree. Words from
---user-lexicon are never re-decided. For each such word the script fetches the LKŽ entries and the
+(probability below --threshold, or its own "ambiguous" flag) or the engines' first choices
+disagree. Words from --user-lexicon and kirtis's reviewed overrides are never re-decided. For each such word the script fetches the LKŽ entries and the
 English Wiktionary inflection tables of its possible lemmas.
 
 The script calls no LLM. It writes what it found to --review (Markdown), and someone (a person or
@@ -389,11 +389,13 @@ class Accentuator:
             out.append(tok)
 
         for tok in out:
-            if tok["source"] == "user_lexicon":
+            if tok["source"] in ("user_lexicon", "curated_override"):  # reviewed by a person against a dictionary
                 tok["ambiguous"] = False
                 continue
             disagree = len(set(tok["firsts"].values())) > 1
-            unsure = (tok["conf"] or 0) < self.threshold
+            # kirtis sets "ambiguous" when only a default chose between two words spelled the same (kelių, metro),
+            # often with a confidence above the threshold
+            unsure = (tok["conf"] or 0) < self.threshold or bool(tok["kt"].get("ambiguous"))
             tok["ambiguous"] = len(tok["cands"]) > 1 and (disagree or unsure)
             if self.vdu and (tok["ambiguous"] or self.vdu_all):
                 forms = self.vdu.lookup(strip(tok["word"]).lower())

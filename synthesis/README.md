@@ -28,8 +28,8 @@ uv pip install --python .venv-kirtis "./kirtis[neural,corpus]" "torch==2.2.2" "t
 [`accent.py`](accent.py) runs kirtis and also asks LIEPA's stress engine
 ([phonology_engine](https://github.com/aleksas/phonology_engine), BSD), and with `--vdu`, VDU's
 Kirčiuoklis. Each lists the possible stressed forms of a word with their grammatical readings. The
-script looks into a word only when the tools disagree, or when kirtis is unsure and lists more than
-one form. For those words it fetches the LKŽ entries and Wiktionary inflection tables and writes
+script looks into a word only when the tools disagree, or when kirtis is unsure (or marks the word
+`ambiguous`) and lists more than one form. For those words it fetches the LKŽ entries and Wiktionary inflection tables and writes
 them to a review file. Someone (you, or an agent following [`AGENTS.md`](../AGENTS.md)) decides each
 word from those sources, quoting the source. The script applies a decision only if the quote shows
 the chosen form.

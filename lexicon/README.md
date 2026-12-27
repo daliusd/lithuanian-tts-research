@@ -36,7 +36,8 @@ requests from the fork [daliusd/kirtis](https://github.com/daliusd/kirtis). Issu
    |---|---|
    | Homograph resolved the wrong way, and the readings differ in part of speech or form (*kalbõs* / *kal̃bos*) | an entry in `HOMOGRAPH_PARADIGMS` (`src/kirtis/morphology.py`), plus a minimal pair in `benchmarks/data/curated_adversarial.json` |
    | `lookup` has the right `default_form`, `is_homograph` is false, and the output picks another form (*klierìkas*, *Rudẽnį*) | a regression test in `tests/test_engine.py`; the fix is in how the engine weighs the lexicon against the neural models (`src/kirtis/engine.py`) |
-   | `lookup` itself stores the wrong form, or the wrong default for homonyms with the same form (*sū̃rio* over *sū́rio*) | a regression test. kirtis has no curated override list yet (its lexicon is compiled from an automatic corpus), so the first PR of this kind has to propose one. Agree on the design with Algiras before writing it |
+   | Two words with the same part of speech and form (*klausė*, *kelių*, *metro*) | an entry or a cue in `src/kirtis/data/lexical_homographs.json` (cues are described in `src/kirtis/lexical.py`), with cases in `tests/test_lexical_context.py` |
+   | `lookup` itself stores the wrong form, or the wrong default for homonyms with the same form (*sū̃rio* over *sū́rio*) | an entry with the whole paradigm and its sources in `src/kirtis/data/overrides.json`, if the word has one reading. CONTRIBUTING.md has the rules |
 
 3. **Make the branch** in `~/projects/kirtis`:
 
@@ -70,7 +71,8 @@ words where kirtis differs from text that was checked by ear.
 
 A homograph is one spelling with different stress for different readings: *kalbà* "language" /
 *kal̃ba* "speaks", *galvõs* gen. sg. / *gálvos* nom. pl., *kelių̃* "roads" / *kẽlių* "knees". None
-of them can go into `lt-stress-fixes.json`, which has no context.
+of them can go into `lt-stress-fixes.json`, which has no context and overrides kirtis's own choice:
+*kelyje* was there until 2026-12-27 and forced "road" in *skauda kairiajame kelyje* "knee".
 
 - `find_homographs.py` reads kaikki.org's extract of the English Wiktionary
   ([Lithuanian JSONL](https://kaikki.org/dictionary/Lithuanian/kaikki.org-dictionary-Lithuanian.jsonl)),
@@ -89,6 +91,12 @@ The table is a list of candidates, not evidence. Wiktionary tables have errors (
 corrected by `fix_future` in `find_homographs.py`), and verb cells whose tags kaikki could not parse are marked only by the form
 (`cell=`), so confirm a form in LKŽ, or by its position in the Wiktionary table, before acting
 on it.
+
+Update (2026-12-27, kirtis f40c3fc): kirtis now has reviewed overrides, and a default reading plus
+context cues for 20 same-grammar homographs. It gets 65/68 on the pairs; *mès*, *jó* and *sẽniai*
+still fail. When only the default decided, the token is `ambiguous`, and `accent.py` lists it for
+review. On Wikipedia snippets some cues misfired (*abiem keliais*, *iki kelių mln.*) and the
+*klausė* cues missed most lectures (*klausė fizikos ir chemijos paskaitų*); kirtis#21 proposes fixes.
 
 Findings (2026-12-22, kirtis 31bb35a; table counts updated 2026-12-25):
 
