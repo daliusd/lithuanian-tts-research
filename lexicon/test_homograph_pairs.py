@@ -5,7 +5,8 @@
       [--tsv lexicon/homographs.tsv] [--user-lexicon]
 
 Before running, every expected form is checked against the Wiktionary cells of its spelling in
---tsv (from find_homographs.py), so a pair cannot carry a stress form that was not in a source.
+--tsv (from find_homographs.py) or the dictionary-checked forms in homographs-extra.tsv, so a pair
+cannot carry a stress form that was not in a source.
 kirtis runs without our lt-stress-fixes.json unless --user-lexicon is given: the point is to
 measure kirtis itself.
 """
@@ -29,11 +30,13 @@ def main():
     a = ap.parse_args()
 
     cells = {r["word"]: r["forms"] for r in csv.DictReader(open(a.tsv, encoding="utf-8"), delimiter="\t")}
+    for r in csv.DictReader(open(os.path.join(HERE, "homographs-extra.tsv"), encoding="utf-8"), delimiter="\t"):
+        cells[r["word"]] = cells.get(r["word"], "") + " ; " + norm(r["forms"])
     pairs = json.load(open(a.pairs, encoding="utf-8"))["minimal_pairs"]
     for p in pairs:
         for e in p["expected_a"] + p["expected_b"]:
             if norm(e).lower() not in cells.get(p["word"], ""):
-                sys.exit(f"{p['pair_id']}: {e} is not a Wiktionary cell of {p['word']}: {cells.get(p['word'])}")
+                sys.exit(f"{p['pair_id']}: {e} is not a sourced form of {p['word']}: {cells.get(p['word'])}")
 
     from kirtis.engine import KirtisEngine
     lex = os.path.join(HERE, "lt-stress-fixes.json") if a.user_lexicon else None

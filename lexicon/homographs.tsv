@@ -35,7 +35,7 @@ tokios	324	paradigm			tokiõs [toks/adj:fem.gen.sin, toks/pron:fem.gen.sin] ; t�
 šeimos	324	paradigm			šeimõs [šeima/noun:gen.sin] ; šeĩmos [šeima/noun:nom.plu, šeima/noun:plu.voc]	šeimõs:306, šeĩmos:18			šeima: family
 manęs	321	pos			manę̃s [aš/pron:gen.sin, mes/pron:gen.sin, mudu/pron:gen.sin, mudvi/pron:gen.sin] ; mãnęs [manyti/verb:act.par.pas]	manę̃s:308, mãnęs:13			aš: I | manyti: to deem (to evaluate according to one's beliefs) | mes: we (first-person plural pronoun) | mudu: we, the two of us | mudvi: we, the two of us
 seniai	290	pos			seniaĩ [seniai/adv:-] ; sẽniai [senis/noun:nom.plu, senis/noun:plu.voc]	seniaĩ:272, sẽniai:18			seniai: long ago | senis: old man
-valdžios	284	paradigm			valdžiõs [valdžia/noun:gen.sin] ; val̃džios [valdžia/noun:nom.plu, valdžia/noun:plu.voc]	valdžiõs:280, val̃džios:4			valdžia: authority, power (the ability to control others); system of government
+valdžios	284	paradigm			valdžiõs [valdžia/noun:gen.sin] ; val̃džios [valdžia/noun:nom.plu, valdžia/noun:plu.voc]	valdžiõs:280, val̃džios:4		valdžiõs, val̃džios	valdžia: authority, power (the ability to control others); system of government
 kokia	279	paradigm			kokià [koks/adj:fem.nom.sin, koks/pron:fem.nom.sin] ; kókia [koks/adj:fem.ins.sin, koks/pron:fem.ins.sin]	kokià:256, kókia:23			koks: what, which; what kind | koks: what, which
 rodo	269	pos	yes		ròdo [Rodas/name:gen.sin] ; ródo [rodyti/verb:cel, rodyti/verb:cel.plu.thi, rodyti/verb:pre.thi]	ródo:269	ròdo		Rodas: Rhodes (island) | rodyti: show, display (present to be seen); display, demonstrate (make known, apparent)
 mama	253	paradigm		yes	mamà [mama/noun:fem, mama/noun:ins.sin, mama/noun:nom.sin] ; mãma [mama/noun:sin.voc]	mamà:206, mãma:47		mamà, mãma	mama: mother
@@ -48,7 +48,7 @@ kelių	228	lexical			kelių̃ [kelias/noun:gen.plu] ; kẽlių [kelis/noun:gen.p
 ranka	225	paradigm		yes	rankà [ranka/noun:fem, ranka/noun:ins.sin, ranka/noun:nom.sin] ; rañka [ranka/noun:sin.voc]	rankà:225	rañka		ranka: hand; arm
 kuriame	223	pos			kuriamè [kuris/pron:loc.mas.sin] ; kùriame [kurti/verb:cel]	kuriamè:212, kùriame:11			kuris: which | kurti: to kindle, light; to build
 skaičius	215	paradigm			skaičiùs [skaičius/noun:acc.plu] ; skaĩčius [skaityti/verb:adv.hal.pas, skaičius/noun:mas, skaičius/noun:nom.sin]	skaĩčius:206, skaičiùs:9			skaityti: to read | skaičius: number
-vienos	214	paradigm			vienõs [vienas/adj:fem.gen.sin, vienas/num:fem.gen] ; víenos [vienas/adj:fem.nom.plu, vienas/adj:fem.plu.voc]	vienõs:186, víenos:28			vienas: one, only, sole, alone, single; lone, solitary | vienas: one (1)
+vienos	214	paradigm			vienõs [vienas/adj:fem.gen.sin, vienas/num:fem.gen] ; víenos [vienas/adj:fem.nom.plu, vienas/adj:fem.plu.voc]	vienõs:186, víenos:28		vienõs, víenos	vienas: one, only, sole, alone, single; lone, solitary | vienas: one (1)
 gamtos	212	paradigm			gamtõs [gamta/noun:gen.sin] ; gam̃tos [gamta/noun:nom.plu, gamta/noun:plu.voc]	gamtõs:212	gam̃tos		gamta: nature
 dauguma	211	paradigm			daugumà [dauguma/noun:nom.sin] ; daũguma [dauguma/noun:ins.sin, dauguma/noun:sin.voc]	daugumà:203, daũguma:8			dauguma: the greater part; majority, plurality
 problema	210	paradigm		yes	problemà [problema/noun:fem, problema/noun:ins.sin, problema/noun:nom.sin] ; problèma [problema/noun:sin.voc]	problemà:210	problèma		problema: problem
@@ -104,7 +104,7 @@ keisti	109	pos			keistì [keistas/adj:mas.nom.plu, keistas/adj:mas.plu.voc] ; ke
 kiekvienam	109	paradigm	yes		kiekvienam̃ [kiekvienas/pron:loc.mas.sin] ; kiekvienám [kiekvienas/pron:dat.mas.sin]	kiekvienám:109	kiekvienam̃		kiekvienas: each, every
 prasme	109	paradigm		yes	prasmè [prasmė/noun:ins.sin] ; prãsme [prasmė/noun:sin.voc]	prasmè:109	prãsme		prasmė: sense, meaning
 keista	106	paradigm			keistà [keistas/adj:fem.ins.sin, keistas/adj:fem.nom.sin, keistas/adj:fem.sin.voc] ; keĩsta [keistas/adj:neu]	keĩsta:74, keistà:32			keistas: strange, odd, peculiar
-tikras	105	paradigm			tikràs [tikras/adj:acc.fem.plu] ; tìkras [tikras/adj:mas, tikras/adj:mas.nom.sin, tikras/adj:mas.sin.voc]	tìkras:105	tikràs		tikras: correct, true; authentic, genuine
+tikras	105	paradigm			tikràs [tikras/adj:acc.fem.plu] ; tìkras [tikras/adj:mas, tikras/adj:mas.nom.sin, tikras/adj:mas.sin.voc]	tìkras:105	tikràs	tìkras, tikràs	tikras: correct, true; authentic, genuine
 plėtros	103	paradigm			plėtrõs [plėtra/noun:gen.sin] ; plė̃tros [plėtra/noun:nom.plu, plėtra/noun:plu.voc]	plėtrõs:103	plė̃tros		plėtra: expansion; development
 dominika	102	paradigm		yes	dominikà [Dominika/name:fem, Dominika/name:ins.sin, Dominika/name:nom.sin] ; dominìka [Dominika/name:sin.voc]	dominikà:102	dominìka		Dominika: Dominica (an island and country in the Caribbean; official name: Domini̇̀kos Sán
 patinka	102	paradigm	yes		patiñka [patikti/verb:cel, patikti/verb:cel.plu.thi] ; patìnka [patikti/verb:pre.thi]	patiñka:102	patìnka		patikti: to appeal, like
@@ -211,7 +211,7 @@ saugos	53	pos			saugõs [sauga/noun:gen.sin] ; sáugos [saugoti/verb:cel, saugot
 pirmosios	52	paradigm			pirmõsios [pirmas/adj:fem.gen.sin] ; pìrmosios [pirmas/adj:fem.nom.plu, pirmas/adj:fem.plu.voc]	pirmõsios:27, pìrmosios:25			pirmas: first; primary
 guli	52	paradigm			gulì [gulti/verb:cel.sec, gulėti/verb:cel.sec] ; gùli [gulėti/verb:cel, gulėti/verb:cel.plu.thi, gulėti/verb:pre.thi]	gùli:47, gulì:5			gulti: lie, lie down (assume a lying position to rest); fall ill, sick | gulėti: to lie (to be in a lying position); to stay overnight
 girdi	52	paradigm			girdì [girdėti/verb:cel.sec] ; gir̃di [girdėti/verb:pre.thi] ; giŕdi [girdėti/verb:cel, girdėti/verb:cel.plu.thi]	girdì:32, gir̃di:20	giŕdi		girdėti: to hear
-naudos	51	paradigm			naudõs [nauda/noun:gen.sin, naudoti/verb:cel, naudoti/verb:cel.plu.thi] ; náudos [nauda/noun:nom.plu, nauda/noun:plu.voc]	naudõs:51	náudos		nauda: use; benefit, good | naudoti: to use, utilize
+naudos	51	paradigm			naudõs [nauda/noun:gen.sin, naudoti/verb:cel, naudoti/verb:cel.plu.thi] ; náudos [nauda/noun:nom.plu, nauda/noun:plu.voc]	naudõs:51	náudos	naudõs, náudos, naudõs	nauda: use; benefit, good | naudoti: to use, utilize
 bylos	51	paradigm			bylõs [byla/noun:gen.sin] ; bỹlos [byla/noun:nom.plu, byla/noun:plu.voc]	bylõs:43, bỹlos:8			byla: lawsuit, case; file (collection of papers)
 bendros	51	paradigm			bendrõs [bendras/adj:fem.gen.sin] ; beñdros [bendras/adj:fem.nom.plu, bendras/adj:fem.plu.voc]	bendrõs:32, beñdros:19			bendras: common; general; common, shared
 rajone	51	paradigm		yes	rajonè [rajonas/noun:loc.sin] ; rajòne [rajonas/noun:sin.voc]	rajonè:51	rajòne		rajonas: district, raion
@@ -1084,7 +1084,6 @@ jaunesnės	4	paradigm			jaunesnė̃s [jaunas/adj:com.fem.gen.sin] ; jaunèsnės 
 elementarios	4	paradigm			elementariõs [elementarus/adj:fem.gen.sin] ; elementãrios [elementarus/adj:fem.nom.plu, elementarus/adj:fem.plu.voc]	elementariõs:3, elementãrios:1			elementarus: elementary, basic
 pilkosios	4	paradigm			pilkõsios [pilkas/adj:fem.gen.sin] ; pìlkosios [pilkas/adj:fem.nom.plu, pilkas/adj:fem.plu.voc]	pìlkosios:3, pilkõsios:1			pilkas: gray (US), grey (chiefly UK); dull, dim
 gaujos	4	paradigm			gaujõs [gauja/noun:gen.sin] ; gaũjos [gauja/noun:nom.plu, gauja/noun:plu.voc]	gaujõs:3, gaũjos:1			gauja: pack (chiefly of wolves, dogs etc.); gang
-virs	4	lexical	yes		vir̃s [virsti/verb:cel, virsti/verb:cel.plu.thi] ; vìrs [virti/verb:cel, virti/verb:cel.plu.thi]	vir̃s:3, vìrs:1			virsti: topple, fall over, overturn; burst out, emerge | virti: to boil, seethe; to cook, to make (food)
 ona	4	paradigm		yes	onà [Ona/name:fem, Ona/name:ins.sin, Ona/name:nom.sin] ; õna [Ona/name:sin.voc]	onà:3, õna:1			Ona: Hannah (biblical character).; a female given name, equivalent to English Anne, A
 dilgėlės	4	paradigm			dilgėlė̃s [dilgėlė/noun:gen.sin] ; dìlgėlės [dilgėlė/noun:nom.plu, dilgėlė/noun:plu.voc]	dìlgėlės:3, dilgėlė̃s:1			dilgėlė: nettle (plant in the genus Urtica)
 aiškesnės	4	paradigm			aiškesnė̃s [aiškus/adj:com.fem.gen.sin] ; aiškèsnės [aiškus/adj:com.fem.nom.plu]	aiškèsnės:2, aiškesnė̃s:2			aiškus: clear, bright, highly visible; clear, cloudless

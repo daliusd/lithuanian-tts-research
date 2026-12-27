@@ -1,5 +1,5 @@
 {
- "description": "Stress homograph minimal pairs. Sentences are ours; every expected form is a cell of the English Wiktionary's inflection table for that reading (lexicon/homographs.tsv, CC BY-SA). Same format as kirtis benchmarks/data/*.json.",
+ "description": "Stress homograph minimal pairs. Sentences are ours; every expected form is a cell of the English Wiktionary's inflection table for that reading (lexicon/homographs.tsv, CC BY-SA). Words not in that table have dictionary-checked forms in lexicon/homographs-extra.tsv. Same format as kirtis benchmarks/data/*.json.",
  "minimal_pairs": [
   {
    "pair_id": "hg_gali",
@@ -441,6 +441,227 @@
    "sent_b": "Ji pasakojo tikras istorijas.",
    "expected_b": [
     "tikràs"
+   ]
+  },
+  {
+   "pair_id": "hg_plaukite",
+   "category": "wash_vs_swim",
+   "word": "plaukite",
+   "sent_a": "Prieš valgį plaukite rankas su muilu.",
+   "expected_a": [
+    "pláukite"
+   ],
+   "sent_b": "Plaukite į krantą, artėja audra!",
+   "expected_b": [
+    "plaũkite"
+   ]
+  },
+  {
+   "pair_id": "hg_nuplaukite",
+   "category": "wash_vs_swim",
+   "word": "nuplaukite",
+   "sent_a": "Obuolius nuplaukite ir nulupkite.",
+   "expected_a": [
+    "nupláukite"
+   ],
+   "sent_b": "Nuplaukite iki salos ir grįžkite.",
+   "expected_b": [
+    "nuplaũkite"
+   ]
+  },
+  {
+   "pair_id": "hg_plauk",
+   "category": "wash_vs_swim",
+   "word": "plauk",
+   "sent_a": "Vaikeli, plauk rankas ir eik valgyti.",
+   "expected_a": [
+    "pláuk"
+   ],
+   "sent_b": "Plauk greičiau, valtis tolsta.",
+   "expected_b": [
+    "plaũk"
+   ]
+  },
+  {
+   "pair_id": "hg_maudė",
+   "category": "lemma",
+   "word": "maudė",
+   "sent_a": "Mama maudė kūdikį.",
+   "expected_a": [
+    "máudė"
+   ],
+   "sent_b": "Visą naktį man maudė koją.",
+   "expected_b": [
+    "maũdė"
+   ]
+  },
+  {
+   "pair_id": "hg_sodą",
+   "category": "lemma",
+   "word": "sodą",
+   "sent_a": "Senelis pasodino sodą.",
+   "expected_a": [
+    "sõdą"
+   ],
+   "sent_b": "Sumaišyk miltus, druską ir sodą.",
+   "expected_b": [
+    "sòdą"
+   ]
+  },
+  {
+   "pair_id": "hg_dūmą",
+   "category": "lemma",
+   "word": "dūmą",
+   "sent_a": "Virš kamino pamatėme juodą dūmą.",
+   "expected_a": [
+    "dū́mą"
+   ],
+   "sent_b": "Rusijos prezidentas paleido Valstybės Dūmą.",
+   "expected_b": [
+    "dū̃mą"
+   ]
+  },
+  {
+   "pair_id": "hg_būdų",
+   "category": "lemma",
+   "word": "būdų",
+   "sent_a": "Yra daug būdų išspręsti šią problemą.",
+   "expected_a": [
+    "bū̃dų"
+   ],
+   "sent_b": "Prieglaudai trūksta šiltų šunų būdų.",
+   "expected_b": [
+    "būdų̃"
+   ]
+  },
+  {
+   "pair_id": "hg_kartų",
+   "category": "lemma",
+   "word": "kartų",
+   "sent_a": "Skambinau tau dešimt kartų.",
+   "expected_a": [
+    "kar̃tų"
+   ],
+   "sent_b": "Name gyvena trijų kartų šeima.",
+   "expected_b": [
+    "kartų̃"
+   ]
+  },
+  {
+   "pair_id": "hg_kovą",
+   "category": "lemma",
+   "word": "kovą",
+   "sent_a": "Jie laimėjo kovą dėl laisvės.",
+   "expected_a": [
+    "kõvą"
+   ],
+   "sent_b": "Konferencija vyks kitų metų kovą.",
+   "expected_b": [
+    "kóvą"
+   ]
+  },
+  {
+   "pair_id": "hg_grafų",
+   "category": "lemma",
+   "word": "grafų",
+   "sent_a": "Dvaras priklausė Tiškevičių grafų giminei.",
+   "expected_a": [
+    "grafų̃"
+   ],
+   "sent_b": "Lentelė turi penkias grafas, bet dvi iš grafų tuščios.",
+   "expected_b": [
+    "grãfų"
+   ]
+  },
+  {
+   "pair_id": "hg_varpų",
+   "category": "lemma",
+   "word": "varpų",
+   "sent_a": "Ji surinko pluoštą rugių varpų.",
+   "expected_a": [
+    "várpų"
+   ],
+   "sent_b": "Girdėjosi bažnyčios varpų gausmas.",
+   "expected_b": [
+    "varpų̃"
+   ]
+  },
+  {
+   "pair_id": "hg_varpą",
+   "category": "lemma",
+   "word": "varpą",
+   "sent_a": "Ji nuskynė rugio varpą.",
+   "expected_a": [
+    "várpą"
+   ],
+   "sent_b": "Zakristijonas skambino varpą.",
+   "expected_b": [
+    "var̃pą"
+   ]
+  },
+  {
+   "pair_id": "hg_kurpių",
+   "category": "lemma",
+   "word": "kurpių",
+   "sent_a": "Ji nusipirko porą kurpių.",
+   "expected_a": [
+    "kùrpių"
+   ],
+   "sent_b": "Miestelyje dirbo keletas kurpių ir siuvėjų.",
+   "expected_b": [
+    "kur̃pių"
+   ]
+  },
+  {
+   "pair_id": "hg_vykite",
+   "category": "lemma",
+   "word": "vykite",
+   "sent_a": "Vykite atsargiai, kelias slidus.",
+   "expected_a": [
+    "vỹkite"
+   ],
+   "sent_b": "Vykite vagį, jis pabėgs!",
+   "expected_b": [
+    "výkite"
+   ]
+  },
+  {
+   "pair_id": "hg_anglių",
+   "category": "lemma",
+   "word": "anglių",
+   "sent_a": "Šachtoje iškasta daug anglių.",
+   "expected_a": [
+    "anglių̃"
+   ],
+   "sent_b": "Komandoje žaidė penkios anglės, trys iš anglių gimė Londone.",
+   "expected_b": [
+    "ánglių"
+   ]
+  },
+  {
+   "pair_id": "hg_ginti",
+   "category": "lemma",
+   "word": "ginti",
+   "sent_a": "Kariai pasirengę ginti tėvynę.",
+   "expected_a": [
+    "gìnti"
+   ],
+   "sent_b": "Vakare reikia ginti karves namo.",
+   "expected_b": [
+    "giñti"
+   ]
+  },
+  {
+   "pair_id": "hg_perėjo",
+   "category": "lemma",
+   "word": "perėjo",
+   "sent_a": "Senutė perėjo gatvę.",
+   "expected_a": [
+    "pérėjo"
+   ],
+   "sent_b": "Gulbė perėjo kiaušinius.",
+   "expected_b": [
+    "perė́jo"
    ]
   }
  ]

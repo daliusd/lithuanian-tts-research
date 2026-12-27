@@ -101,13 +101,17 @@ LONG = set("ąęėįyoųū")
 def fix_future(form, lemma, pos):
     """The extract still has naudós, važiúos, gáus for the 3rd person future. An acute on the last
     syllable becomes a circumflex there (naudõs, važiuõs, gaũs), as Wiktionary's own pages now show.
-    In a diphthong the circumflex goes on the second letter."""
+    In a diphthong the circumflex goes on the second letter. The grave of ìr, ìn, ùl ... is the same
+    acute, so virti has vir̃s, like virsti (VDU Kirčiuoklis); a short vowel keeps its grave (bùs)."""
     if pos != "verb" or not lemma.endswith("ti") or plain(form) != lemma[:-2] + "s":
         return form
     pos_mark = syllable_of_mark(form)
-    if not pos_mark or pos_mark[1] != "\u0301":
+    if not pos_mark:
         return form
     p, i = plain(form), pos_mark[0]
+    mixed = pos_mark[1] == "\u0300" and p[i] in "iu" and p[i + 1] in "lmnr"
+    if pos_mark[1] != "\u0301" and not mixed:
+        return form
     # last letter of the stressed nucleus (the extract also has kaúks, already marked on the second)
     end = i + 1 if p[i] not in LONG and p[i + 1] in "eoiulmnr" else i
     if any(c in VOWELS for c in p[end + 1:]):

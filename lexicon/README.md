@@ -86,6 +86,13 @@ of them can go into `lt-stress-fixes.json`, which has no context and overrides k
   and every expected form is a Wiktionary cell (the tester checks this). Run
   `.venv-kirtis/bin/python lexicon/test_homograph_pairs.py`.
 
+- `find_liepa_homographs.py` finds candidates that have no Wiktionary table, with Liepa's stress
+  engine. Output: `homographs-liepa.tsv` (594 rows). Most are free variants or Liepa's own inflection
+  mistakes, so check each word before using it.
+- `homographs-extra.tsv` has the words from there that were checked in LKŽ (headword and accent class)
+  and VDU Kirčiuoklis (the exact forms): *plaukite* "wash" / "swim", *kartų* "times" / "generations",
+  *sodą* "garden" / "baking soda" and others. The pair tester accepts these forms too.
+
 The table is a list of candidates, not evidence. Wiktionary tables have errors (e.g. *giŕdi*,
 *petraũskas*), its extract still has the old acute in 3rd person futures (*naudós* for *naudõs*,
 corrected by `fix_future` in `find_homographs.py`), and verb cells whose tags kaikki could not parse are marked only by the form
@@ -94,13 +101,24 @@ on it.
 
 Update (2026-12-27, kirtis f40c3fc): kirtis now has reviewed overrides, and a default reading plus
 context cues for 20 same-grammar homographs. It gets 65/68 on the pairs; *mès*, *jó* and *sẽniai*
-still fail. When only the default decided, the token is `ambiguous`, and `accent.py` lists it for
+still fail. With the 17 pairs added the same day from the Liepa search, it is 84/102. When only the default decided, the token is `ambiguous`, and `accent.py` lists it for
 review. On Wikipedia snippets some cues misfired (*abiem keliais*, *iki kelių mln.*) and the
 *klausė* cues missed most lectures (*klausė fizikos ir chemijos paskaitų*); kirtis#21 proposes fixes.
 
+The same search showed that kirtis writes the everyday verbs of *miñti* "remember" with the stress of
+*mìnti* "tread" (*prisimìnti, atsimìnti, primìnti*), and *gintì, giñtis* for *gìnti, gìntis* "defend".
+Its lexicon has *prisimiñti* (80 of 80); the models override it. The right forms are in
+`lt-stress-fixes.json`: LKŽ 2 *miñti* and 2 *gìnti*, every form also in VDU, and *prisimiñti* confirmed
+by the repository owner. Two of these verbs have a rare second meaning that the fix now gets wrong:
+*primìnti* "press down with the foot" and *giñti* "drive cattle" (*giñti karves*). Mark those by hand.
+*minti*, *įminti* and *paminti* are left out, because both meanings are common.
+
+3rd person futures of verbs in *ìr, ìn, ùl* ... also take a circumflex: *virti* has *vir̃s*, like
+*virsti*, so *virs* is not a homograph (VDU). `fix_future` now does this.
+
 Findings (2026-12-22, kirtis 31bb35a; table counts updated 2026-12-25):
 
-- 4,146 spellings, 2,581 of them not vocative-only. In 364 of those kirtis's lexicon lacks
+- 4,145 spellings, 2,580 of them not vocative-only. In 364 of those kirtis's lexicon lacks
   one of the forms, so it can never output that reading. 68 of these have corpus count ≥ 20,
   e.g. the whole *kelis* "knee" paradigm (*kẽlių, kẽliais, kẽlyje, kẽliai, kẽliuose*),
   *mès* (fut. of *mesti*), *jó* "yes", *tỹla* (pres. of *tilti*), *sáugos* (fut.) and *náudos* (nom. pl.),
