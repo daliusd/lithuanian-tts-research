@@ -147,6 +147,7 @@ take care with voices of public figures.
 | `prepare_liepa.py` | corpus → `wavs/` + `metadata.csv` (IPA with Lithuanian accents) |
 | `prepare_sing.py` | reviewed SING text + wavs → `wavs/` (silence trimmed) + `metadata.csv` + `holdout.csv` |
 | `sing_review.py` and friends | stress review of SING transcripts (see the docstrings) |
+| `sing_length_check.py` | finds SING phoneme labels (a/e length) that don't fit the word's stress |
 | `lt_phoneme_id_map.json` | Piper's default IPA map + `ˋ` = 166 (same as Reginutė/Ingutė) |
 | `download_base.sh` | base checkpoints from `rhasspy/piper-checkpoints` |
 | `train.sh` | fine-tune command (single or multi-speaker); resumes from `last.ckpt` |
