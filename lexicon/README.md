@@ -95,7 +95,8 @@ of them can go into `lt-stress-fixes.json`, which has no context and overrides k
 
 The table is a list of candidates, not evidence. Wiktionary tables have errors (e.g. *giŕdi*,
 *petraũskas*), its extract still has the old acute in 3rd person futures (*naudós* for *naudõs*,
-corrected by `fix_future` in `find_homographs.py`), and verb cells whose tags kaikki could not parse are marked only by the form
+corrected by `fix_future` in `find_homographs.py`) and *morka* in class 4 instead of 2 (corrected by
+`FIXED_FORMS`), and verb cells whose tags kaikki could not parse are marked only by the form
 (`cell=`), so confirm a form in LKŽ, or by its position in the Wiktionary table, before acting
 on it.
 
@@ -118,7 +119,7 @@ by the repository owner. Two of these verbs have a rare second meaning that the 
 
 Findings (2026-12-22, kirtis 31bb35a; table counts updated 2026-12-25):
 
-- 4,145 spellings, 2,580 of them not vocative-only. In 364 of those kirtis's lexicon lacks
+- 4,143 spellings, 2,578 of them not vocative-only. In 364 of those kirtis's lexicon lacks
   one of the forms, so it can never output that reading. 68 of these have corpus count ≥ 20,
   e.g. the whole *kelis* "knee" paradigm (*kẽlių, kẽliais, kẽlyje, kẽliai, kẽliuose*),
   *mès* (fut. of *mesti*), *jó* "yes", *tỹla* (pres. of *tilti*), *sáugos* (fut.) and *náudos* (nom. pl.),

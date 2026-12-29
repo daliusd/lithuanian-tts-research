@@ -119,6 +119,14 @@ def fix_future(form, lemma, pos):
     return norm(p[:end + 1] + "\u0303" + p[end + 1:])
 
 
+# Forms the extract has in the wrong accent class. Wiktionary's own page now has the right one:
+# morkà is class 2 there and in LKŽ, the extract has it in class 4.
+FIXED_FORMS = {
+    "morka": {"morkõs": "mõrkos", "morkų̃": "mõrkų", "morkóms": "mõrkoms", "morkomìs": "mõrkomis",
+              "morkojè": "mõrkoje", "morkosè": "mõrkose"},
+}
+
+
 def readings(path):
     """Yield (stressed form, lemma, pos, tags, gloss)."""
     for line in open(path, encoding="utf-8"):
@@ -134,6 +142,7 @@ def readings(path):
             continue
         for f in e.get("forms") or []:
             form = fix_future(norm(f.get("form", "")), lemma, e.get("pos", ""))
+            form = FIXED_FORMS.get(lemma, {}).get(form, form)
             raw = set(f.get("tags") or [])
             if not form or " " in form or not stressed(form) or raw & SKIP_TAGS:
                 continue
