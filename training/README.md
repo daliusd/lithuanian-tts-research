@@ -53,9 +53,11 @@ UAB „Intelektika", funded by NextGenerationEU („Naujos kartos Lietuva").
   prior informed consent. The documentation says the speakers consented to their voices' biometric
   data being used "for project purposes" and signed over their rights in the recordings (§2.1, §2.2,
   §4.2). The project's purpose is a corpus for generating neural voices that third parties can build
-  products on. That points to consent, but the consent wording isn't quoted, so get written
-  confirmation from VSSA or CLARIN-LT before publishing a SING voice.
-- **Sharing a voice:** a trained model probably counts as a Derivative. Ship the licence text with it,
+  products on. CLARIN-LT's contact for the corpus confirmed in December 2026 that every speaker signed an
+  individual consent agreement, that no further agreement is needed, and that trained models may be
+  published freely, commercial use included.
+- **Sharing a voice:** a trained model probably counts as a Derivative. The SAU voice is shared this way at
+  https://huggingface.co/daliusd/lt_LT-sau-medium. Ship the licence text with it,
   make the Attachment A restrictions a condition of your own licence, mark changed files, keep the
   attribution, and don't suggest VSSA, VU or Intelektika endorse it (§5, §7). The model must not
   output personal information from the corpus (Attachment A 10b).
