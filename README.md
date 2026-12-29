@@ -14,12 +14,17 @@ kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminči�
 
 | | Quality | Offline | Commercial use | Obeys stress hints |
 |---|---|---|---|---|
-| **Piper Ingutė** | best of the free options, slightly mechanical | ✅ | ✅ OpenRAIL-D | ✅ marks, via `synthesis/piper_accented.py` |
-| Piper Reginutė | good, slight Russian colouring | ✅ | ✅ CC BY 4.0 | ✅ marks |
+| **[Piper SAU](https://huggingface.co/daliusd/lt_LT-sau-medium)** | our own voice, trained with this repository on the SING corpus | ✅ | ✅ OpenRAIL-D | ✅ marks, via `synthesis/piper_accented.py` |
+| **Piper Ingutė** | best of the other free options, slightly mechanical | ✅ | ⚠️ OpenRAIL-D, but see below | ✅ marks, via `synthesis/piper_accented.py` |
+| Piper Reginutė | good, slight Russian colouring | ✅ | ⚠️ CC BY 4.0, but see below | ✅ marks |
 | Microsoft Leonas / Ona | good enough (Leonas > Ona) | ❌ | via Azure | ⚠️ ignores marks, **follows vowel doubling** |
 | LIEPA (VU, 2015) | robotic joins, real timbre | ✅ | ✅? (BSD code) | – |
 | SpeechT5 VoxPopuli LT | hobby quality | ✅ | ✅ MIT | – |
 
+- **Commercial use of Reginutė and Ingutė is unclear.** Their own licences allow it, but both descend from Piper's
+  English *lessac* voice, whose recordings were licensed for research only. Piper therefore leaves them out of its
+  [commercial use list](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md). SAU's base voices
+  (Polish *darkman*, Flemish *rdh*) are CC0.
 - **Stress is the main problem.** [kirtis](https://github.com/Algiras/kirtis) marks stress with ~97% word
   accuracy using context (it tells *namõ* from *nãmo*). Its remaining errors go into
   [`lexicon/lt-stress-fixes.json`](lexicon/lt-stress-fixes.json); reported upstream as
@@ -27,7 +32,8 @@ kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminči�
 - **A CPU is enough for synthesis:** Piper makes ~34 s of speech in 3 s on a 2019 laptop.
   See [benchmarks](benchmarks/README.md).
 - **Training data exists:** the LIEPA TTS corpus, 13.2 h across 4 speakers with stress-marked transcripts,
-  CC BY 4.0. See [training](training/README.md).
+  CC BY 4.0. The SAU voice uses the [SING corpus](https://hdl.handle.net/20.500.11821/98) (CLARIN-LT) instead, 12.6 h from one
+  speaker. See [training](training/README.md).
 
 ## Repository
 
@@ -43,11 +49,11 @@ kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminči�
 ## Quick start: stressed Lithuanian speech, offline
 
 ```bash
-uv venv .venv-piper && uv pip install --python .venv-piper "piper-tts>=1.9"
-curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/lt/lt_LT/ingute/medium/lt_LT-ingute-medium.onnx
-curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/lt/lt_LT/ingute/medium/lt_LT-ingute-medium.onnx.json
+uv venv .venv-piper && uv pip install --python .venv-piper "piper-tts>=1.9" onnx
+curl -LO https://huggingface.co/daliusd/lt_LT-sau-medium/resolve/main/lt_LT-sau-medium.onnx
+curl -LO https://huggingface.co/daliusd/lt_LT-sau-medium/resolve/main/lt_LT-sau-medium.onnx.json
 echo "Vakare jis grįžo namõ. Prie nãmo stovėjo medis." > t.txt
-.venv-piper/bin/python synthesis/piper_accented.py lt_LT-ingute-medium.onnx t.txt out.wav
+.venv-piper/bin/python synthesis/piper_accented.py lt_LT-sau-medium.onnx t.txt out.wav --tune-circumflex
 ```
 
 ## Join
