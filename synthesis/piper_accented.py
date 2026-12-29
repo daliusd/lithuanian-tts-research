@@ -97,8 +97,8 @@ def ipa_group_index(plain: str, ipa: str, letter_index: int):
     return first[letter_index]
 
 
-# --tune-circumflex, chosen by ear on lt_sau e518, which says klaũsė "listened" like kláusė "asked"
-# and clips the end of kalbą̃.
+# --tune-circumflex, chosen by ear on lt_sau e518 and confirmed on the final e849.
+# The voice says klaũsė "listened" like kláusė "asked" and clips the end of kalbą̃.
 SYLLABIC = "\u0329"  # espeak writes l̩ for a hard l; much of the glide into the vowel falls on this mark
 # aũ, aĩ, eĩ inside a word. Not at the end: angelaĩ got worse
 CIRC_DIPHTHONG = re.compile(f"{pl.CIRCUMFLEX}([^aeiouɪ{pl.STRESS_MARKS}]*[ae])([iuɪ])(?=.)(?![ː{SYLLABIC}])")
@@ -212,7 +212,7 @@ def main():
                     help="speaking pace (default 1.1, Piper's is 1.0); above 1 is slower")
     ap.add_argument("--tune-circumflex", action="store_true",
                     help="put the weight of aũ, aĩ, eĩ inside a word on the second vowel and hold a stressed "
-                         "final ą̃ longer; tuned by ear on lt_sau e518 only (needs the onnx package)")
+                         "final ą̃ longer; tuned by ear on lt_sau only (needs the onnx package)")
     a = ap.parse_args()
     voice = PiperVoice.load(a.model)
     voice._lithuanian_phonemizer = AccentAwarePhonemizer(

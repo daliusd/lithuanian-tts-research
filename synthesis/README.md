@@ -68,7 +68,7 @@ unstressed sentence-final endings (*válgydavo kū̃čią.*); the new values wer
 [`texts/homograph-sentences.txt`](../texts/homograph-sentences.txt): *klaũsė* "listened" sounded like *kláusė* "asked", and the end of
 *kalbą̃* was clipped. It moves the accent of *aũ, aĩ, eĩ* inside a word to the second vowel, shortens the first and doubles the
 second, and holds a stressed final *ą̃* 2.5 times longer. Word-final *-aĩ* is left alone, because *angelaĩ* got worse. The
-values were chosen by ear on lt_sau epoch 518; other voices are untested.
+values were chosen by ear on lt_sau epoch 518 and confirmed on the final voice (epoch 849); other voices are untested.
 
 ## 3. Microsoft Ona / Leonas (edge-tts)
 
