@@ -11,6 +11,7 @@ unmarked words keep the dictionary's choice. An optional TSV lexicon
 
 usage: piper_accented.py MODEL.onnx TEXT.txt OUT.wav [--lexicon fixes.tsv]
                          [--deterministic] [--noise-w X] [--length-scale X] [--show]
+                         [--tune-circumflex]
 """
 import argparse
 import re
@@ -96,9 +97,63 @@ def ipa_group_index(plain: str, ipa: str, letter_index: int):
     return first[letter_index]
 
 
+# --tune-circumflex, chosen by ear on lt_sau e518, which says klaũsė "listened" like kláusė "asked"
+# and clips the end of kalbą̃.
+SYLLABIC = "\u0329"  # espeak writes l̩ for a hard l; much of the glide into the vowel falls on this mark
+# aũ, aĩ, eĩ inside a word. Not at the end: angelaĩ got worse
+CIRC_DIPHTHONG = re.compile(f"{pl.CIRCUMFLEX}([^aeiouɪ{pl.STRESS_MARKS}]*[ae])([iuɪ])(?=.)(?![ː{SYLLABIC}])")
+LATE_CIRC = re.compile(f"({SYLLABIC}?)([ae]){pl.CIRCUMFLEX}([iuɪ])")
+FINAL_NASAL = re.compile(f"{pl.CIRCUMFLEX}[^aeiouɪ{pl.STRESS_MARKS} ]*(aː)(?=[ ,.;:!?$]|$)")
+
+
+def duration_factors(phonemes: str):
+    """How much longer to hold each phoneme: the second vowel of a circumflex diphthong (whose
+    accent CIRC_DIPHTHONG has moved there) and a stressed final ą̃; the first vowel gets shorter."""
+    f = [1.0] * len(phonemes)
+    for m in LATE_CIRC.finditer(phonemes):
+        for g, x in ((1, 0.5), (2, 0.5), (3, 2.0)):
+            for i in range(*m.span(g)):
+                f[i] = x
+    for m in FINAL_NASAL.finditer(phonemes):
+        for i in range(*m.span(1)):
+            f[i] = 2.5
+    return f
+
+
+def add_duration_control(voice, model_path):
+    """Give the model a dur_scale input: a factor on the length of every phoneme id."""
+    import numpy as np
+    import onnx
+    import onnxruntime
+
+    model = onnx.load(model_path)
+    g = model.graph
+    i = next(i for i, n in enumerate(g.node) if n.op_type == "Ceil")  # lengths in frames, before rounding up
+    g.node.insert(i, onnx.helper.make_node("Mul", [g.node[i].input[0], "dur_scale"], ["w_scaled"]))
+    g.node[i + 1].input[0] = "w_scaled"
+    g.input.append(onnx.helper.make_tensor_value_info("dur_scale", onnx.TensorProto.FLOAT, [1, 1, None]))
+    session = onnxruntime.InferenceSession(model.SerializeToString(), providers=["CPUExecutionProvider"])
+    symbol = {ids[0]: ph for ph, ids in voice.config.phoneme_id_map.items() if len(ids) == 1}
+    pad = voice.config.phoneme_id_map["_"][0]
+
+    class Session:
+        def run(self, outputs, args, *rest):
+            ids = args["input"][0].tolist()
+            where = [k for k, x in enumerate(ids) if x != pad]
+            factors = np.ones(len(ids), np.float32)
+            for k, x in zip(where, duration_factors("".join(symbol.get(ids[k], "?") for k in where))):
+                factors[k] = x
+                if k + 1 < len(ids) and ids[k + 1] == pad:  # the blank after a phoneme belongs to it
+                    factors[k + 1] = x
+            return session.run(outputs, {**args, "dur_scale": factors[None, None]}, *rest)
+
+    voice.session = Session()
+
+
 class AccentAwarePhonemizer(pl.LithuanianPhonemizer):
-    def __init__(self, *a, lexicon=None, show=False, **kw):
+    def __init__(self, *a, lexicon=None, show=False, tune=False, **kw):
         super().__init__(*a, **kw)
+        self.tune = tune
         self.lexicon = lexicon or {}
         self.show = show
         self.unaligned = 0  # marked words whose syllables could not be matched to the IPA
@@ -125,6 +180,8 @@ class AccentAwarePhonemizer(pl.LithuanianPhonemizer):
                           f"IPA '{clean}' differs - check the result", file=sys.stderr)
                     g = forced[0]
                 ipa = pl.place_accent(ipa, g, forced[1])
+            if self.tune:
+                ipa = CIRC_DIPHTHONG.sub(rf"\1{pl.CIRCUMFLEX}\2", ipa)
             if self.show:
                 print(f"  {token:<18} {ipa}{'   <- forced' if forced else ''}")
             pieces.append(ipa + punct)
@@ -153,10 +210,16 @@ def main():
                     help="duration noise (default 0.5, Piper's is 0.8); lower gives steadier sound lengths")
     ap.add_argument("--length-scale", type=float, default=1.1,
                     help="speaking pace (default 1.1, Piper's is 1.0); above 1 is slower")
+    ap.add_argument("--tune-circumflex", action="store_true",
+                    help="put the weight of aũ, aĩ, eĩ inside a word on the second vowel and hold a stressed "
+                         "final ą̃ longer; tuned by ear on lt_sau e518 only (needs the onnx package)")
     a = ap.parse_args()
     voice = PiperVoice.load(a.model)
     voice._lithuanian_phonemizer = AccentAwarePhonemizer(
-        espeak_data_dir=voice.espeak_data_dir, lexicon=load_lexicon(a.lexicon), show=a.show)
+        espeak_data_dir=voice.espeak_data_dir, lexicon=load_lexicon(a.lexicon), show=a.show,
+        tune=a.tune_circumflex)
+    if a.tune_circumflex:
+        add_duration_control(voice, a.model)
     cfg = SynthesisConfig(normalize_audio=False,
                           noise_scale=0.0 if a.deterministic else 0.667,
                           noise_w_scale=0.0 if a.deterministic else a.noise_w,

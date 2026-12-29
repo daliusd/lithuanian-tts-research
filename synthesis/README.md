@@ -64,6 +64,12 @@ It speaks with less duration noise and a little slower than Piper's defaults: `-
 unstressed sentence-final endings (*válgydavo kū̃čią.*); the new values were chosen by ear. Pass
 `--noise-w 0.8 --length-scale 1` for Piper's own behaviour, as in the article's samples.
 
+`--tune-circumflex` (off by default, needs `pip install onnx`) works around two faults of the SAU voice, heard in
+[`texts/homograph-sentences.txt`](../texts/homograph-sentences.txt): *klaũsė* "listened" sounded like *kláusė* "asked", and the end of
+*kalbą̃* was clipped. It moves the accent of *aũ, aĩ, eĩ* inside a word to the second vowel, shortens the first and doubles the
+second, and holds a stressed final *ą̃* 2.5 times longer. Word-final *-aĩ* is left alone, because *angelaĩ* got worse. The
+values were chosen by ear on lt_sau epoch 518; other voices are untested.
+
 ## 3. Microsoft Ona / Leonas (edge-tts)
 
 ```bash
