@@ -1,0 +1,850 @@
+[
+ {
+  "id": "0#1",
+  "word": "kuriame",
+  "form": "kuriamè",
+  "source": "wiktionary",
+  "quote": "inessive kuriamè",
+  "reason": "kuris: inessive"
+ },
+ {
+  "id": "0#2",
+  "word": "mes",
+  "form": "mẽs",
+  "source": "wiktionary",
+  "quote": "nominative àš mùdu m mùdvi f mẽs",
+  "reason": "mes: nominative"
+ },
+ {
+  "id": "0#3",
+  "word": "kuriame",
+  "form": "kùriame",
+  "source": "wiktionary",
+  "quote": "1 st person kuriù kùriame",
+  "reason": "kurti: 1 st person"
+ },
+ {
+  "id": "0#5",
+  "word": "keisti",
+  "form": "keistì",
+  "source": "wiktionary",
+  "quote": "nominative keĩstas keistì",
+  "reason": "keistas: nominative"
+ },
+ {
+  "id": "0#6",
+  "word": "seniai",
+  "form": "sẽniai",
+  "source": "wiktionary",
+  "quote": "nominative sẽnis sẽniai",
+  "reason": "senis: nominative"
+ },
+ {
+  "id": "0#7",
+  "word": "seniai",
+  "form": "seniaĩ",
+  "source": "wiktionary",
+  "quote": "seniaĩ ( comparative seniaũ , superlative seniáusiai )",
+  "reason": "seniai: headword or principal form"
+ },
+ {
+  "id": "0#9",
+  "word": "keisti",
+  "form": "keĩsti",
+  "source": "wiktionary",
+  "quote": "infinitive keĩsti",
+  "reason": "keisti: infinitive"
+ },
+ {
+  "id": "0#10",
+  "word": "visas",
+  "form": "visàs",
+  "source": "wiktionary",
+  "quote": "accusative vìsą visùs vìsą visàs",
+  "reason": "visas: accusative"
+ },
+ {
+  "id": "0#13",
+  "word": "visas",
+  "form": "vìsas",
+  "source": "wiktionary",
+  "quote": "nominative vìsas",
+  "reason": "visas: nominative"
+ },
+ {
+  "id": "0#15",
+  "word": "kovą",
+  "form": "kóvą",
+  "source": "wiktionary",
+  "quote": "accusative kóvą",
+  "reason": "kovas: accusative"
+ },
+ {
+  "id": "0#17",
+  "word": "kovą",
+  "form": "kõvą",
+  "source": "wiktionary",
+  "quote": "accusative kõvą",
+  "reason": "kova: accusative"
+ },
+ {
+  "id": "0#20",
+  "word": "arti",
+  "form": "árti",
+  "source": "wiktionary",
+  "quote": "infinitive árti",
+  "reason": "arti: infinitive"
+ },
+ {
+  "id": "0#21",
+  "word": "laukus",
+  "form": "laukùs",
+  "source": "wiktionary",
+  "quote": "accusative laũką laukùs",
+  "reason": "laukas: accusative"
+ },
+ {
+  "id": "0#22",
+  "word": "arti",
+  "form": "artì",
+  "source": "wiktionary",
+  "quote": "artì ( comparative arčiaũ",
+  "reason": "arti \"near\": headword"
+ },
+ {
+  "id": "0#23",
+  "word": "kelių",
+  "form": "kelių̃",
+  "source": "wiktionary",
+  "quote": "genitive kẽlio kelių̃",
+  "reason": "kelias: genitive"
+ },
+ {
+  "id": "0#26",
+  "word": "kelių",
+  "form": "kẽlių",
+  "source": "wiktionary",
+  "quote": "genitive kẽlio kẽlių",
+  "reason": "kelis: genitive"
+ },
+ {
+  "id": "0#31",
+  "word": "ginti",
+  "form": "giñti",
+  "source": "wiktionary",
+  "quote": "infinitive giñti",
+  "reason": "ginti: infinitive"
+ },
+ {
+  "id": "0#39",
+  "word": "ginti",
+  "form": "gìnti",
+  "source": "wiktionary",
+  "quote": "infinitive gìnti",
+  "reason": "ginti: infinitive"
+ },
+ {
+  "id": "0#44",
+  "word": "gali",
+  "form": "galì",
+  "source": "wiktionary",
+  "quote": "2 nd person galì",
+  "reason": "galėti: 2 nd person"
+ },
+ {
+  "id": "0#48",
+  "word": "gali",
+  "form": "gãli",
+  "source": "wiktionary",
+  "quote": "3 rd person gãli",
+  "reason": "galėti: 3 rd person"
+ },
+ {
+  "id": "0#50",
+  "word": "kartų",
+  "form": "kar̃tų",
+  "source": "wiktionary",
+  "quote": "genitive kar̃to kar̃tų",
+  "reason": "kartas: genitive"
+ },
+ {
+  "id": "0#53",
+  "word": "kartų",
+  "form": "kartų̃",
+  "source": "https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/",
+  "quote": "kartų̃ dkt., mot. g., dgs. kilm.",
+  "reason": "karta \"generation\": genitive plural; LKŽ 1 kartà (4)"
+ },
+ {
+  "id": "0#56",
+  "word": "mergina",
+  "form": "merginà",
+  "source": "wiktionary",
+  "quote": "nominative merginà",
+  "reason": "mergina \"girl\": nominative singular"
+ },
+ {
+  "id": "0#59",
+  "word": "kasa",
+  "form": "kasà",
+  "source": "wiktionary",
+  "quote": "instrumental kasà",
+  "reason": "kasa: su ilga kasa, instrumental singular"
+ },
+ {
+  "id": "0#60",
+  "word": "kasa",
+  "form": "kãsa",
+  "source": "wiktionary",
+  "quote": "3 rd person kãsa",
+  "reason": "kasti: 3 rd person"
+ },
+ {
+  "id": "0#62",
+  "word": "kalti",
+  "form": "kaltì",
+  "source": "wiktionary",
+  "quote": "nominative kal̃tas kaltì",
+  "reason": "kaltas \"guilty\": nominative plural"
+ },
+ {
+  "id": "0#65",
+  "word": "kalti",
+  "form": "kálti",
+  "source": "wiktionary",
+  "quote": "infinitive kálti",
+  "reason": "kalti: infinitive"
+ },
+ {
+  "id": "0#67",
+  "word": "viena",
+  "form": "vienà",
+  "source": "wiktionary",
+  "quote": "nominative víenas vienì vienà",
+  "reason": "vienas: nominative"
+ },
+ {
+  "id": "0#70",
+  "word": "viena",
+  "form": "víena",
+  "source": "wiktionary",
+  "quote": "instrumental víenu vienaĩs víena",
+  "reason": "vienas: instrumental"
+ },
+ {
+  "id": "0#72",
+  "word": "kalba",
+  "form": "kal̃ba",
+  "source": "wiktionary",
+  "quote": "3 rd person kal̃ba",
+  "reason": "kalbėti: 3 rd person"
+ },
+ {
+  "id": "0#74",
+  "word": "kalba",
+  "form": "kalbà",
+  "source": "wiktionary",
+  "quote": "instrumental kalbà",
+  "reason": "kalba: gimtąja kalba, instrumental singular"
+ },
+ {
+  "id": "0#78",
+  "word": "mes",
+  "form": "mès",
+  "source": "https://en.wiktionary.org/wiki/mesti",
+  "quote": "3 rd person mẽta mès",
+  "reason": "mesti \"to quit\": third-person future"
+ },
+ {
+  "id": "1#0",
+  "word": "Keisti",
+  "form": "Keistì",
+  "source": "wiktionary",
+  "quote": "nominative keĩstas keistì",
+  "reason": "keistas: nominative"
+ },
+ {
+  "id": "1#1",
+  "word": "seniai",
+  "form": "sẽniai",
+  "source": "wiktionary",
+  "quote": "nominative sẽnis sẽniai",
+  "reason": "senis: nominative"
+ },
+ {
+  "id": "1#2",
+  "word": "seniai",
+  "form": "seniaĩ",
+  "source": "wiktionary",
+  "quote": "seniaĩ ( comparative seniaũ , superlative seniáusiai )",
+  "reason": "seniai: headword or principal form"
+ },
+ {
+  "id": "1#4",
+  "word": "keisti",
+  "form": "keĩsti",
+  "source": "wiktionary",
+  "quote": "infinitive keĩsti",
+  "reason": "keisti: infinitive"
+ },
+ {
+  "id": "1#5",
+  "word": "visas",
+  "form": "visàs",
+  "source": "wiktionary",
+  "quote": "accusative vìsą visùs vìsą visàs",
+  "reason": "visas: accusative"
+ },
+ {
+  "id": "1#8",
+  "word": "visas",
+  "form": "vìsas",
+  "source": "wiktionary",
+  "quote": "nominative vìsas",
+  "reason": "visas: nominative"
+ },
+ {
+  "id": "1#10",
+  "word": "kovą",
+  "form": "kóvą",
+  "source": "wiktionary",
+  "quote": "accusative kóvą",
+  "reason": "kovas: accusative"
+ },
+ {
+  "id": "1#12",
+  "word": "kovą",
+  "form": "kõvą",
+  "source": "wiktionary",
+  "quote": "accusative kõvą",
+  "reason": "kova: accusative"
+ },
+ {
+  "id": "1#15",
+  "word": "arti",
+  "form": "árti",
+  "source": "wiktionary",
+  "quote": "infinitive árti",
+  "reason": "arti: infinitive"
+ },
+ {
+  "id": "1#16",
+  "word": "arti",
+  "form": "artì",
+  "source": "wiktionary",
+  "quote": "artì ( comparative arčiaũ",
+  "reason": "arti \"near\": headword"
+ },
+ {
+  "id": "1#17",
+  "word": "kelių",
+  "form": "kelių̃",
+  "source": "wiktionary",
+  "quote": "genitive kẽlio kelių̃",
+  "reason": "kelias: genitive"
+ },
+ {
+  "id": "2#0",
+  "word": "Jaučiu",
+  "form": "Jaučiù",
+  "source": "wiktionary",
+  "quote": "1 st person jaučiù",
+  "reason": "jausti: 1 st person"
+ },
+ {
+  "id": "2#3",
+  "word": "jaučiu",
+  "form": "jáučiu",
+  "source": "https://en.wiktionary.org/wiki/jautis",
+  "quote": "instrumental jáučiu",
+  "reason": "jautis: instrumental"
+ },
+ {
+  "id": "2#5",
+  "word": "randu",
+  "form": "randù",
+  "source": "wiktionary",
+  "quote": "1 st person randù",
+  "reason": "rasti: 1 st person"
+ },
+ {
+  "id": "2#8",
+  "word": "randu",
+  "form": "rándu",
+  "source": "wiktionary",
+  "quote": "instrumental rándu",
+  "reason": "randas: instrumental"
+ },
+ {
+  "id": "3#2",
+  "word": "laukus",
+  "form": "láukus",
+  "source": "wiktionary",
+  "quote": "past láukus",
+  "reason": "laukti: past"
+ },
+ {
+  "id": "3#4",
+  "word": "laukus",
+  "form": "laukùs",
+  "source": "wiktionary",
+  "quote": "accusative laũką laukùs",
+  "reason": "laukas: accusative"
+ },
+ {
+  "id": "3#8",
+  "word": "kelyje",
+  "form": "kelyjè",
+  "source": "wiktionary",
+  "quote": "inessive kelyjè",
+  "reason": "kelias: inessive"
+ },
+ {
+  "id": "3#9",
+  "word": "namo",
+  "form": "namõ",
+  "source": "wiktionary",
+  "quote": "namõ ( not comparable )",
+  "reason": "namo: headword or principal form"
+ },
+ {
+  "id": "3#12",
+  "word": "namo",
+  "form": "nãmo",
+  "source": "wiktionary",
+  "quote": "genitive nãmo",
+  "reason": "namas: genitive"
+ },
+ {
+  "id": "3#15",
+  "word": "kelyje",
+  "form": "kẽlyje",
+  "source": "https://en.wiktionary.org/wiki/kelis",
+  "quote": "inessive kẽlyje",
+  "reason": "kelis: inessive"
+ },
+ {
+  "id": "4#2",
+  "word": "kalė",
+  "form": "kãlė",
+  "source": "wiktionary",
+  "quote": "3 rd person kãlė",
+  "reason": "kalti: 3 rd person"
+ },
+ {
+  "id": "4#3",
+  "word": "kalė",
+  "form": "kalė̃",
+  "source": "wiktionary",
+  "quote": "nominative kalė̃",
+  "reason": "kalė: nominative"
+ },
+ {
+  "id": "4#6",
+  "word": "siūlė",
+  "form": "siū́lė",
+  "source": "wiktionary",
+  "quote": "3 rd person siū́lė",
+  "reason": "siūlyti: 3 rd person"
+ },
+ {
+  "id": "4#8",
+  "word": "siūlė",
+  "form": "siūlė̃",
+  "source": "wiktionary",
+  "quote": "nominative siūlė̃",
+  "reason": "siūlė: nominative"
+ },
+ {
+  "id": "4#10",
+  "word": "lygi",
+  "form": "lýgi",
+  "source": "wiktionary",
+  "quote": "nominative lýgus lýgūs lýgi",
+  "reason": "lygus \"even\": feminine nominative singular"
+ },
+ {
+  "id": "4#11",
+  "word": "vėlė",
+  "form": "vėlė̃",
+  "source": "wiktionary",
+  "quote": "nominative vėlė̃",
+  "reason": "vėlė: nominative"
+ },
+ {
+  "id": "4#12",
+  "word": "vėlė",
+  "form": "vė́lė",
+  "source": "wiktionary",
+  "quote": "3 rd person vė́lė",
+  "reason": "velti: 3 rd person"
+ },
+ {
+  "id": "4#16",
+  "word": "teisė",
+  "form": "teĩsė",
+  "source": "https://en.wiktionary.org/wiki/teisti",
+  "quote": "3 rd person teĩsė",
+  "reason": "teisti: 3 rd person"
+ },
+ {
+  "id": "4#20",
+  "word": "teisė",
+  "form": "téisė",
+  "source": "wiktionary",
+  "quote": "nominative téisė",
+  "reason": "teisė: nominative"
+ },
+ {
+  "id": "5#1",
+  "word": "šalti",
+  "form": "šaltì",
+  "source": "wiktionary",
+  "quote": "nominative šáltas šaltì",
+  "reason": "šaltas: nominative"
+ },
+ {
+  "id": "5#4",
+  "word": "šalti",
+  "form": "šálti",
+  "source": "wiktionary",
+  "quote": "infinitive šálti",
+  "reason": "šalti: infinitive"
+ },
+ {
+  "id": "5#5",
+  "word": "girti",
+  "form": "girtì",
+  "source": "wiktionary",
+  "quote": "nominative gìrtas girtì",
+  "reason": "girtas: nominative"
+ },
+ {
+  "id": "5#8",
+  "word": "girti",
+  "form": "gìrti",
+  "source": "wiktionary",
+  "quote": "infinitive gìrti",
+  "reason": "girti: infinitive"
+ },
+ {
+  "id": "5#11",
+  "word": "rimti",
+  "form": "rimtì",
+  "source": "wiktionary",
+  "quote": "nominative rim̃tas 1 , rìmtas 2 rimtì",
+  "reason": "rimtas: nominative"
+ },
+ {
+  "id": "5#15",
+  "word": "rimti",
+  "form": "rìmti",
+  "source": "wiktionary",
+  "quote": "infinitive rìmti",
+  "reason": "rimti: infinitive"
+ },
+ {
+  "id": "6#1",
+  "word": "varnas",
+  "form": "var̃nas",
+  "source": "wiktionary",
+  "quote": "nominative var̃nas",
+  "reason": "varnas: nominative"
+ },
+ {
+  "id": "6#2",
+  "word": "varnas",
+  "form": "várnas",
+  "source": "wiktionary",
+  "quote": "accusative várną várnas",
+  "reason": "varna: accusative"
+ },
+ {
+  "id": "6#5",
+  "word": "varpas",
+  "form": "var̃pas",
+  "source": "wiktionary",
+  "quote": "nominative var̃pas",
+  "reason": "varpas: nominative"
+ },
+ {
+  "id": "6#11",
+  "word": "varpas",
+  "form": "várpas",
+  "source": "wiktionary",
+  "quote": "accusative várpą várpas",
+  "reason": "varpa: accusative"
+ },
+ {
+  "id": "7#0",
+  "word": "Metus",
+  "form": "Mẽtus",
+  "source": "wiktionary",
+  "quote": "past mẽtus",
+  "reason": "mesti: past"
+ },
+ {
+  "id": "7#3",
+  "word": "metus",
+  "form": "metùs",
+  "source": "wiktionary",
+  "quote": "accusative metùs",
+  "reason": "metai: accusative"
+ },
+ {
+  "id": "8#2",
+  "word": "yra",
+  "form": "yrà",
+  "source": "wiktionary",
+  "quote": "3 rd person yrà",
+  "reason": "būti: 3 rd person"
+ },
+ {
+  "id": "8#4",
+  "word": "yra",
+  "form": "ỹra",
+  "source": "https://en.wiktionary.org/wiki/irti",
+  "quote": "3 rd person ỹra",
+  "reason": "irti \"to fall apart\": third-person present"
+ },
+ {
+  "id": "9#1",
+  "word": "metro",
+  "form": "metrò",
+  "source": "wiktionary",
+  "quote": "metrò m ( indeclinable )",
+  "reason": "metro \"underground\": headword"
+ },
+ {
+  "id": "9#4",
+  "word": "metro",
+  "form": "mètro",
+  "source": "wiktionary",
+  "quote": "genitive mètro",
+  "reason": "metras: genitive"
+ },
+ {
+  "id": "10#1",
+  "word": "rodo",
+  "form": "ródo",
+  "source": "wiktionary",
+  "quote": "3 rd person ródo",
+  "reason": "rodyti: 3 rd person"
+ },
+ {
+  "id": "10#2",
+  "word": "Rodo",
+  "form": "Ròdo",
+  "source": "https://en.wiktionary.org/wiki/Rodas",
+  "quote": "genitive Ròdo",
+  "reason": "Rodas: genitive"
+ },
+ {
+  "id": "11#2",
+  "word": "vilnių",
+  "form": "vilnių̃",
+  "source": "https://en.wiktionary.org/wiki/vilnis",
+  "quote": "genitive vilniẽs vilnių̃",
+  "reason": "vilnis: genitive"
+ },
+ {
+  "id": "11#5",
+  "word": "Vilnių",
+  "form": "Vìlnių",
+  "source": "https://en.wiktionary.org/wiki/Vilnius",
+  "quote": "accusative Vìlnių",
+  "reason": "Vilnius: accusative"
+ },
+ {
+  "id": "12#0",
+  "word": "Angelai",
+  "form": "Angelaĩ",
+  "source": "wiktionary",
+  "quote": "nominative ángelas angelaĩ",
+  "reason": "angelas: nominative"
+ },
+ {
+  "id": "12#2",
+  "word": "Angelai",
+  "form": "Ángelai",
+  "source": "https://en.wiktionary.org/wiki/Angela",
+  "quote": "dative Ángelai",
+  "reason": "Angela: dative"
+ },
+ {
+  "id": "13#1",
+  "word": "laimės",
+  "form": "laimė̃s",
+  "source": "wiktionary",
+  "quote": "3 rd person laĩmi laimė̃s",
+  "reason": "laimėti: 3 rd person"
+ },
+ {
+  "id": "13#3",
+  "word": "laimės",
+  "form": "láimės",
+  "source": "wiktionary",
+  "quote": "genitive láimės",
+  "reason": "laimė \"happiness\": genitive singular (laimės netruks)"
+ },
+ {
+  "id": "14#1",
+  "word": "ašaros",
+  "form": "ašarõs",
+  "source": "wiktionary",
+  "quote": "3 rd person ašarója , ãšaroja ašarõs",
+  "reason": "ašaroti: 3 rd person"
+ },
+ {
+  "id": "14#3",
+  "word": "ašaros",
+  "form": "ãšaros",
+  "source": "wiktionary",
+  "quote": "nominative ãšara ãšaros",
+  "reason": "ašara: nominative"
+ },
+ {
+  "id": "15#0",
+  "word": "Susitikime",
+  "form": "Susitìkime",
+  "source": "wiktionary",
+  "quote": "1 st person — susitìkime",
+  "reason": "susitikti: 1 st person"
+ },
+ {
+  "id": "15#2",
+  "word": "susitikime",
+  "form": "susitikimè",
+  "source": "wiktionary",
+  "quote": "inessive susitikimè",
+  "reason": "susitikimas: inessive"
+ },
+ {
+  "id": "16#1",
+  "word": "matai",
+  "form": "mataĩ",
+  "source": "wiktionary",
+  "quote": "2 nd person mataĩ",
+  "reason": "matyti: 2 nd person"
+ },
+ {
+  "id": "16#3",
+  "word": "matai",
+  "form": "mãtai",
+  "source": "https://en.wiktionary.org/wiki/matas",
+  "quote": "nominative mãtas mãtai",
+  "reason": "matas: nominative"
+ },
+ {
+  "id": "17#1",
+  "word": "klausė",
+  "form": "kláusė",
+  "source": "wiktionary",
+  "quote": "3 rd person kláusė",
+  "reason": "klausti: 3 rd person"
+ },
+ {
+  "id": "17#4",
+  "word": "klausė",
+  "form": "klaũsė",
+  "source": "wiktionary",
+  "quote": "3 rd person klaũsė",
+  "reason": "klausyti: 3 rd person"
+ },
+ {
+  "id": "18#1",
+  "word": "pastato",
+  "form": "pastãto",
+  "source": "wiktionary",
+  "quote": "3 rd person pastãto",
+  "reason": "pastatyti: 3 rd person"
+ },
+ {
+  "id": "18#4",
+  "word": "pastato",
+  "form": "pãstato",
+  "source": "wiktionary",
+  "quote": "genitive pãstato",
+  "reason": "pastatas: genitive"
+ },
+ {
+  "id": "19#0",
+  "word": "Kalba",
+  "form": "Kal̃ba",
+  "source": "wiktionary",
+  "quote": "3 rd person kal̃ba",
+  "reason": "third-person present, \"are talking\""
+ },
+ {
+  "id": "19#1",
+  "word": "seniai",
+  "form": "sẽniai",
+  "source": "wiktionary",
+  "quote": "nominative sẽnis sẽniai",
+  "reason": "\"old men\", nominative plural"
+ },
+ {
+  "id": "19#2",
+  "word": "seniai",
+  "form": "seniaĩ",
+  "source": "wiktionary",
+  "quote": "seniaĩ ( comparative seniaũ",
+  "reason": "\"long ago\", adverb"
+ },
+ {
+  "id": "19#3",
+  "word": "mano",
+  "form": "mãno",
+  "source": "wiktionary",
+  "quote": "3 rd person mãno",
+  "reason": "\"think\", third-person present"
+ },
+ {
+  "id": "19#4",
+  "word": "kalbą",
+  "form": "kalbą̃",
+  "source": "https://kalbu.vdu.lt/mokymosi-priemones/kirciuoklis/",
+  "quote": "kalbą̃ dlv., vyr. g., es. l., dgs. vard., veik. r.",
+  "reason": "participle of kalbėti, nominative plural masculine, \"that they speak\""
+ },
+ {
+  "id": "19#5",
+  "word": "mano",
+  "form": "màno",
+  "source": "wiktionary",
+  "quote": "màno or mãno ( indeclinable",
+  "reason": "\"my\"; màno is the first form Wiktionary gives"
+ },
+ {
+  "id": "19#6",
+  "word": "kalba",
+  "form": "kalbà",
+  "source": "wiktionary",
+  "quote": "instrumental kalbà",
+  "reason": "mano kalba, \"in my language\", instrumental singular"
+ },
+ {
+  "id": "19#7",
+  "word": "kuria",
+  "form": "kurià",
+  "source": "wiktionary",
+  "quote": "instrumental kuriuõ kuriaĩs kurià",
+  "reason": "\"in which\", feminine instrumental singular"
+ },
+ {
+  "id": "19#8",
+  "word": "kuria",
+  "form": "kùria",
+  "source": "wiktionary",
+  "quote": "3 rd person kùria",
+  "reason": "\"compose\", third-person present"
+ },
+ {
+  "id": "19#9",
+  "word": "kalbą",
+  "form": "kal̃bą",
+  "source": "wiktionary",
+  "quote": "accusative kal̃bą",
+  "reason": "\"a speech\", accusative singular"
+ }
+]

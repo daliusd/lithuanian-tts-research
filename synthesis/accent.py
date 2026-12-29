@@ -23,7 +23,8 @@ an agent following AGENTS.md) decides from those sources and writes --decisions 
 A decision is applied only when its form is one of the candidates and its quote shows that form;
 a quote from LKŽ or Wiktionary must also be found in the fetched text (parts skipped with "..."
 are allowed). "form": null means no source settles it: kirtis's form stays and the word is marked
-for listening.
+for listening. A decision also counts for a word the review does not list, because the engines were
+sure of it; if only VDU knows the form, apply the decisions with --vdu.
 
   .venv-kirtis/bin/python synthesis/accent.py texts/x.txt --review x.review.md --out /dev/null
   # decide, write x.decisions.json, then:
@@ -389,14 +390,16 @@ class Accentuator:
             out.append(tok)
 
         for tok in out:
-            if tok["source"] in ("user_lexicon", "curated_override"):  # reviewed by a person against a dictionary
+            decided = f"{sid}#{tok['i']}" in self.decisions
+            if not decided and tok["source"] in ("user_lexicon", "curated_override"):  # reviewed by a person against a dictionary
                 tok["ambiguous"] = False
                 continue
             disagree = len(set(tok["firsts"].values())) > 1
             # kirtis sets "ambiguous" when only a default chose between two words spelled the same (kelių, metro),
             # often with a confidence above the threshold
             unsure = (tok["conf"] or 0) < self.threshold or bool(tok["kt"].get("ambiguous"))
-            tok["ambiguous"] = len(tok["cands"]) > 1 and (disagree or unsure)
+            # a decision written for a word is looked at even when the engines are sure (yra "falls apart")
+            tok["ambiguous"] = decided or (len(tok["cands"]) > 1 and (disagree or unsure))
             if self.vdu and (tok["ambiguous"] or self.vdu_all):
                 forms = self.vdu.lookup(strip(tok["word"]).lower())
                 for form, meaning in forms:
