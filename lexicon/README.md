@@ -117,6 +117,12 @@ by the repository owner. Two of these verbs have a rare second meaning that the 
 3rd person futures of verbs in *ìr, ìn, ùl* ... also take a circumflex: *virti* has *vir̃s*, like
 *virsti*, so *virs* is not a homograph (VDU). `fix_future` now does this.
 
+Update (2026-12-29, kirtis c9fa9d5): kirtis#22 and #23 are merged, so kirtis now has *prisimiñti,
+primiñti, gìnti* and *pãtį, pãčią, pãčiai* itself, and `lt-stress-fixes.json` went from 388 entries to
+41. The *-mintų* and *-gintų* forms stay here: they are also participles, so they were left out
+upstream. A few others (*ginkime, ginkis, gintum, gintume*) stay because kirtis skips its override when
+the tagger reports another part of speech. The pairs are at 85/102. *varnas* is proposed in kirtis#25.
+
 Findings (2026-12-22, kirtis 31bb35a; table counts updated 2026-12-25):
 
 - 4,143 spellings, 2,578 of them not vocative-only. In 364 of those kirtis's lexicon lacks
