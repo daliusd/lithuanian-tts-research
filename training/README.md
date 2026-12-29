@@ -43,6 +43,11 @@ python training/prepare_sing.py data/sing/sau/accented.reviewed.tsv data/sing/sa
 bash training/train.sh lt_sau data/sau <base>.ckpt 800 32   # 10-15 h -> 650-850 epochs
 ```
 
+**Backup:** `data/` is not in git. The stress review of SAU and the text the voice was trained on are backed up in a private
+repository, [lithuanian-tts-data](https://github.com/daliusd/lithuanian-tts-data) (maintainer only, because it contains SING's
+sentences). Clone it next to this one, then run `bash sync.sh restore` there to get the files, or `bash sync.sh save` after
+changing the review. The recordings are not in it: download SING for those.
+
 **Licence:** NewGenLTU OpenRAIL-D v1.0 (https://sitti.vdu.lt/newgenltu-openrail-d-license/).
 Copyright: Lithuanian State Digital Solutions Agency (VSSA). Built by Vilnius University and
 UAB „Intelektika", funded by NextGenerationEU („Naujos kartos Lietuva").

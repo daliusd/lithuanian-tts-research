@@ -46,3 +46,10 @@ The main voice is SAU, https://huggingface.co/daliusd/lt_LT-sau-medium. `voices/
 then run `synthesis/piper_accented.py voices/lt_LT-sau-medium.onnx X.accented.txt out.wav --tune-circumflex`.
 The script's default pace and noise were chosen for this voice; keep them. Setup: `synthesis/README.md`.
 To train the voice further, `download_sau.sh --checkpoint` also fetches the final checkpoint (846 MB).
+
+## Backing up `data/`
+
+`data/` is not in git. The SAU stress review is backed up in the private repository `daliusd/lithuanian-tts-data`, cloned to
+`../lithuanian-tts-data`. After changing `data/sing/sau/words.tsv`, `contexts.tsv` or `data/sau/metadata.csv`, run
+`bash ../lithuanian-tts-data/sync.sh save` and offer to commit and push there. If `data/sing/sau` is missing, use
+`sync.sh restore`. Never copy those files into this public repository.
