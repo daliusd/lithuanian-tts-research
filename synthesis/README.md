@@ -70,6 +70,10 @@ unstressed sentence-final endings (*válgydavo kū̃čią.*); the new values wer
 second, and holds a stressed final *ą̃* 2.5 times longer. Word-final *-aĩ* is left alone, because *angelaĩ* got worse. The
 values were chosen by ear on lt_sau epoch 518 and confirmed on the final voice (epoch 849); other voices are untested.
 
+It also covers a circumflex on *l, m, n, r* inside a word: *sam̃dinius* sounded like an acute *sámdinius*. The vowel is held 0.6
+times as long and the consonant 1.8 times, and the accent stays where it is, because moving it sounded worse. Chosen by ear on
+the final voice, with *sam̃dinius, vil̃kas, peñktą, kar̃tą*.
+
 ## 3. Microsoft Ona / Leonas (edge-tts)
 
 ```bash

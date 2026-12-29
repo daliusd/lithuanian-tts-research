@@ -103,13 +103,23 @@ SYLLABIC = "\u0329"  # espeak writes l̩ for a hard l; much of the glide into th
 # aũ, aĩ, eĩ inside a word. Not at the end: angelaĩ got worse
 CIRC_DIPHTHONG = re.compile(f"{pl.CIRCUMFLEX}([^aeiouɪ{pl.STRESS_MARKS}]*[ae])([iuɪ])(?=.)(?![ː{SYLLABIC}])")
 LATE_CIRC = re.compile(f"({SYLLABIC}?)([ae]){pl.CIRCUMFLEX}([iuɪ])")
+# am̃, il̃, eñ, ar̃... inside a word: sam̃dinius sounded like an acute sámdinius. Only the lengths change;
+# moving the accent as well sounded worse
+_V, _SOFT = "".join(pl.IPA_VOWELS), f"ʲ{SYLLABIC}"
+CIRC_SONORANT = re.compile(f"{pl.CIRCUMFLEX}[^{_V}{pl.STRESS_MARKS} ]*([{_V}])([lɭmnŋr][{_SOFT}]*)"
+                           f"(?=[^{_V}{_SOFT}ːj\\s,.;:!?$])")
 FINAL_NASAL = re.compile(f"{pl.CIRCUMFLEX}[^aeiouɪ{pl.STRESS_MARKS} ]*(aː)(?=[ ,.;:!?$]|$)")
 
 
 def duration_factors(phonemes: str):
     """How much longer to hold each phoneme: the second vowel of a circumflex diphthong (whose
-    accent CIRC_DIPHTHONG has moved there) and a stressed final ą̃; the first vowel gets shorter."""
+    accent CIRC_DIPHTHONG has moved there), l m n r after a circumflex vowel, and a stressed final ą̃;
+    the first vowel gets shorter."""
     f = [1.0] * len(phonemes)
+    for m in CIRC_SONORANT.finditer(phonemes):
+        for g, x in ((1, 0.6), (2, 1.8)):
+            for i in range(*m.span(g)):
+                f[i] = x
     for m in LATE_CIRC.finditer(phonemes):
         for g, x in ((1, 0.5), (2, 0.5), (3, 2.0)):
             for i in range(*m.span(g)):
@@ -211,8 +221,8 @@ def main():
     ap.add_argument("--length-scale", type=float, default=1.1,
                     help="speaking pace (default 1.1, Piper's is 1.0); above 1 is slower")
     ap.add_argument("--tune-circumflex", action="store_true",
-                    help="put the weight of aũ, aĩ, eĩ inside a word on the second vowel and hold a stressed "
-                         "final ą̃ longer; tuned by ear on lt_sau only (needs the onnx package)")
+                    help="put the weight of aũ, aĩ, eĩ inside a word on the second vowel, that of am̃, il̃, eñ, ar̃ "
+                         "on the consonant, and hold a stressed final ą̃ longer; tuned by ear on lt_sau only (needs the onnx package)")
     a = ap.parse_args()
     voice = PiperVoice.load(a.model)
     voice._lithuanian_phonemizer = AccentAwarePhonemizer(
