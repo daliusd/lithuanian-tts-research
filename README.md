@@ -14,8 +14,8 @@ kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminči�
 
 | | Quality | Offline | Commercial use | Obeys stress hints |
 |---|---|---|---|---|
-| **[Piper SAU](https://huggingface.co/daliusd/lt_LT-sau-medium)** | our own voice, trained with this repository on the SING corpus | ✅ | ✅ OpenRAIL-D | ✅ marks, via `synthesis/piper_accented.py` |
-| **Piper Ingutė** | best of the other free options, slightly mechanical | ✅ | ⚠️ OpenRAIL-D, but see below | ✅ marks, via `synthesis/piper_accented.py` |
+| **[Piper SAU](https://huggingface.co/daliusd/lt_LT-sau-medium)** | **our choice**, together with Ingutė; our own voice, trained with this repository on the SING corpus | ✅ | ✅ OpenRAIL-D | ✅ marks, via `synthesis/piper_accented.py` |
+| **Piper Ingutė** | **our choice**, together with SAU; slightly mechanical | ✅ | ⚠️ OpenRAIL-D, but see below | ✅ marks, via `synthesis/piper_accented.py` |
 | Piper Reginutė | good, slight Russian colouring | ✅ | ⚠️ CC BY 4.0, but see below | ✅ marks |
 | Microsoft Leonas / Ona | good enough (Leonas > Ona) | ❌ | via Azure | ⚠️ ignores marks, **follows vowel doubling** |
 | LIEPA (VU, 2015) | robotic joins, real timbre | ✅ | ✅? (BSD code) | – |
@@ -50,10 +50,9 @@ kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminči�
 
 ```bash
 uv venv .venv-piper && uv pip install --python .venv-piper "piper-tts>=1.9" onnx
-curl -LO https://huggingface.co/daliusd/lt_LT-sau-medium/resolve/main/lt_LT-sau-medium.onnx
-curl -LO https://huggingface.co/daliusd/lt_LT-sau-medium/resolve/main/lt_LT-sau-medium.onnx.json
+bash synthesis/download_sau.sh      # the SAU voice from Hugging Face, into voices/
 echo "Vakare jis grįžo namõ. Prie nãmo stovėjo medis." > t.txt
-.venv-piper/bin/python synthesis/piper_accented.py lt_LT-sau-medium.onnx t.txt out.wav --tune-circumflex
+.venv-piper/bin/python synthesis/piper_accented.py voices/lt_LT-sau-medium.onnx t.txt out.wav --tune-circumflex
 ```
 
 ## Join

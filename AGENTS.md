@@ -38,3 +38,11 @@ memory: memory of accents and accent classes is often wrong (*žmõgų*, *rìmta
 
 A confirmed kirtis error also goes into `lexicon/lt-stress-fixes.json`, and upstream as a PR
 following `lexicon/README.md`.
+
+## Generating speech
+
+The main voice is SAU, https://huggingface.co/daliusd/lt_LT-sau-medium. `voices/` is not in git: if
+`voices/lt_LT-sau-medium.onnx` is missing, run `bash synthesis/download_sau.sh`. Mark the stress first (above),
+then run `synthesis/piper_accented.py voices/lt_LT-sau-medium.onnx X.accented.txt out.wav --tune-circumflex`.
+The script's default pace and noise were chosen for this voice; keep them. Setup: `synthesis/README.md`.
+To train the voice further, `download_sau.sh --checkpoint` also fetches the final checkpoint (846 MB).

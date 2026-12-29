@@ -46,11 +46,15 @@ on 1,500 SAU sentences, where kirtis is 81% right on them against 98.45% overall
 memory made things worse: an LLM misremembered accent classes (*rìmtas*, *Miẽlas*, *žmõgų*), while
 Wiktionary has *žmógų* and both *rim̃tas* and *rìmtas*.
 
-## 2. Piper: Reginutė and Ingutė (best offline quality)
+## 2. Piper: SAU, Ingutė and Reginutė (best offline quality)
 
 ```bash
-uv venv .venv-piper && uv pip install --python .venv-piper "piper-tts>=1.9" pyarrow huggingface_hub
-# voices: https://huggingface.co/rhasspy/piper-voices/tree/main/lt/lt_LT
+uv venv .venv-piper && uv pip install --python .venv-piper "piper-tts>=1.9" onnx pyarrow huggingface_hub
+# SAU, our own voice: https://huggingface.co/daliusd/lt_LT-sau-medium
+bash synthesis/download_sau.sh                         # into voices/, which is not in git
+.venv-piper/bin/python synthesis/piper_accented.py voices/lt_LT-sau-medium.onnx \
+    texts/mazasis-princas.accented.txt out.wav --tune-circumflex
+# Ingutė and Reginutė: https://huggingface.co/rhasspy/piper-voices/tree/main/lt/lt_LT
 .venv-piper/bin/python synthesis/piper_accented.py lt_LT-ingute-medium.onnx \
     texts/mazasis-princas.accented.txt out.wav
 ```
