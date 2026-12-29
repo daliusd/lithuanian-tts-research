@@ -14,8 +14,8 @@ kaip pataisyti kirčiavimą ir kaip išmokyti savo balsą. Ieškau bendraminči�
 
 | | Quality | Offline | Commercial use | Obeys stress hints |
 |---|---|---|---|---|
-| **[Piper SAU](https://huggingface.co/daliusd/lt_LT-sau-medium)** | **our choice**, together with Ingutė; our own voice, trained with this repository on the SING corpus | ✅ | ✅ OpenRAIL-D | ✅ marks, via `synthesis/piper_accented.py` |
-| **Piper Ingutė** | **our choice**, together with SAU; slightly mechanical | ✅ | ⚠️ OpenRAIL-D, but see below | ✅ marks, via `synthesis/piper_accented.py` |
+| **[Piper SAU](https://huggingface.co/daliusd/lt_LT-sau-medium)** | **our choice**; our own voice, trained with this repository on the SING corpus | ✅ | ✅ OpenRAIL-D | ✅ marks, via `synthesis/piper_accented.py` |
+| Piper Ingutė | good, slightly mechanical | ✅ | ⚠️ OpenRAIL-D, but see below | ✅ marks, via `synthesis/piper_accented.py` |
 | Piper Reginutė | good, slight Russian colouring | ✅ | ⚠️ CC BY 4.0, but see below | ✅ marks |
 | Microsoft Leonas / Ona | good enough (Leonas > Ona) | ❌ | via Azure | ⚠️ ignores marks, **follows vowel doubling** |
 | LIEPA (VU, 2015) | robotic joins, real timbre | ✅ | ✅? (BSD code) | – |
