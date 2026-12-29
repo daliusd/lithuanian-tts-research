@@ -1,5 +1,6 @@
 # Lithuanian text-to-speech research · Lietuviška kalbos sintezė
 
+**🎧 Our voice SAU in 20 sentences (in Lithuanian):** https://blogas.ffff.lt/posts/sau-lietuviskas-balsas/\
 **🎧 Article with audio samples (in Lithuanian):** https://blogas.ffff.lt/posts/lietuviska-kalbos-sinteze/
 All samples are also in [`samples/`](samples).
 
