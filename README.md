@@ -2,7 +2,7 @@
 
 **🎧 Our voice SAU in 20 sentences (in Lithuanian):** https://blogas.ffff.lt/posts/sau-lietuviskas-balsas/\
 **🎧 Article with audio samples (in Lithuanian):** https://blogas.ffff.lt/posts/lietuviska-kalbos-sinteze/
-All samples are also in [`samples/`](samples).
+The samples comparing the other engines are also in [`samples/`](samples).
 
 A hands-on comparison of free Lithuanian TTS options, focused on the hardest part: **correct
 stress (kirčiavimas)**. It includes the scripts to reproduce every sample on a plain CPU and a recipe for
